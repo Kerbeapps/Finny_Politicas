@@ -3,388 +3,561 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Política de Privacidad - Finny</title>
-  <style>
-    :root {
-      --primary: #10b981;
-      --primary-dark: #059669;
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --card-inner: #0f172a;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #334155;
-      --highlight-bg: rgba(16, 185, 129, 0.08);
-      --highlight-border: rgba(16, 185, 129, 0.25);
-    }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 32px 16px;
-    }
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      padding: 24px 0 28px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 28px;
-    }
-    .tag {
-      display: inline-block;
-      background: rgba(16, 185, 129, 0.15);
-      color: var(--primary);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      padding: 4px 14px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: 0.5px;
-    }
-    h1 {
-      font-size: 28px;
-      font-weight: 900;
-      margin-bottom: 8px;
-      color: #fff;
-      letter-spacing: -0.5px;
-    }
-    .meta {
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-    .highlight-card {
-      background: var(--highlight-bg);
-      border: 1px solid var(--highlight-border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 28px;
-      font-size: 14px;
-      color: #e2e8f0;
-    }
-    section {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 22px;
-    }
-    h2 {
-      font-size: 18px;
-      color: #fff;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      letter-spacing: -0.2px;
-    }
-    h2::before {
-      content: '';
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--primary);
-      flex-shrink: 0;
-    }
-    h3 {
-      font-size: 14.5px;
-      color: #e2e8f0;
-      margin: 16px 0 8px;
-      font-weight: 700;
-    }
-    p {
-      color: var(--text-muted);
-      font-size: 13.5px;
-      margin-bottom: 12px;
-      text-align: justify;
-    }
-    p:last-child {
-      margin-bottom: 0;
-    }
-    ul, ol {
-      margin: 8px 0 14px 22px;
-      color: var(--text-muted);
-      font-size: 13.5px;
-    }
-    li {
-      margin-bottom: 6px;
-    }
-    strong {
-      color: #f1f5f9;
-      font-weight: 600;
-    }
-    a {
-      color: var(--primary);
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    a:hover {
-      color: #34d399;
-    }
-    .table-container {
-      overflow-x: auto;
-      margin: 14px 0;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 12.5px;
-      color: var(--text-muted);
-    }
-    th, td {
-      border: 1px solid var(--border);
-      padding: 10px 12px;
-      text-align: left;
-    }
-    th {
-      background: rgba(15, 23, 42, 0.7);
-      color: #f8fafc;
-      font-weight: 700;
-    }
-    footer {
-      text-align: center;
-      padding: 28px 0 16px;
-      color: var(--text-muted);
-      font-size: 12px;
-      border-top: 1px solid var(--border);
-      margin-top: 36px;
-    }
-    @media (max-width: 640px) {
-      body {
-        padding: 20px 12px;
-      }
-      section {
-        padding: 18px 16px;
-      }
-      h1 {
-        font-size: 24px;
-      }
-      h2 {
-        font-size: 16px;
-      }
-    }
-  </style>
+  <title data-es="Política de Privacidad — Finny por KerbeApps" data-en="Privacy Policy — Finny by KerbeApps">Política de Privacidad — Finny por KerbeApps</title>
+  <meta name="description" content="Official Privacy Policy of Finny (KerbeApps). Offline-first architecture, AES-256-GCM encryption, drive.appdata limited use, and Ecuador LOPDP compliance.">
+  <meta name="theme-color" content="#090d16">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="tag">Transparencia y Privacidad</span>
-      <h1>Política de Privacidad de Finny</h1>
-      <p class="meta">Última actualización: 25 de noviembre de 2026 • Desarrollador: KerbeApps • Jurisdicción: República del Ecuador</p>
-    </header>
 
-    <div class="highlight-card">
-      🛡️ <strong>Resumen de Privacidad:</strong> Finny es una aplicación de finanzas personales diseñada bajo el principio de <strong>almacenamiento local ("offline-first")</strong>. Toda tu información financiera (gastos, ingresos, presupuestos, cuentas y deudas) se almacena y procesa exclusivamente en tu propio dispositivo. KerbeApps <strong>no dispone de servidores propios para recolectar tus movimientos, no tiene acceso a tus cuentas bancarias ni vende tu información personal o financiera a terceros bajo ninguna circunstancia</strong>.
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Finny — KerbeApps">
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        </span>
+        <span class="brand-meta">
+          <span class="brand-title">Finny</span>
+          <span class="brand-subtitle" data-es="por KerbeApps" data-en="by KerbeApps">por KerbeApps</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="desktop-nav">
+          <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+          <li><a href="index.html#producto" data-es="Características" data-en="Features">Características</a></li>
+          <li><a href="privacy-policy.html" class="active" data-es="Privacidad" data-en="Privacy">Privacidad</a></li>
+          <li><a href="terms-of-service.html" data-es="Términos" data-en="Terms">Términos</a></li>
+          <li><a href="index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-set-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="https://play.google.com/store/apps/details?id=com.kerbeapps.finny" target="_blank" rel="noopener noreferrer" class="btn-header-play">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8A1.8 1.8 0 0 0 3 3.2v17.6c0 .6.2 1.1.6 1.4l.1.1 9.9-9.9v-.3L3.7 1.7l-.1.1zM17.4 15.6l-3.8-3.8 3.8-3.8 4.3 2.5c1.2.7 1.2 1.9 0 2.6l-4.3 2.5zM13.6 11.8l-10-10 12.1 6.9-2.1 3.1zm0 .4 2.1 3.1L3.6 22.2l10-10.4z"/></svg>
+          Google Play
+        </a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
     </div>
 
-    <!-- 1. RESPONSABLE -->
-    <section>
-      <h2>1. Identificación del Responsable del Tratamiento</h2>
-      <p>El responsable del desarrollo y publicación de la aplicación móvil <strong>Finny</strong> es <strong>KerbeApps</strong>, con sede de operación en la <strong>República del Ecuador</strong>.</p>
-      <p>Para consultas, aclaraciones, ejercicio de derechos de privacidad o inquietudes relacionadas con el tratamiento de datos personales, ponemos a disposición nuestro canal oficial de soporte técnico y protección de datos:</p>
-      <ul>
-        <li><strong>Desarrollador:</strong> KerbeApps</li>
-        <li><strong>Correo electrónico de contacto y privacidad:</strong> <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a></li>
-        <li><strong>Ámbito legal de referencia:</strong> Ley Orgánica de Protección de Datos Personales (LOPDP) de la República del Ecuador y las directrices de privacidad de Google Play Store.</li>
-      </ul>
-    </section>
-
-    <!-- 2. ARQUITECTURA OFFLINE-FIRST -->
-    <section>
-      <h2>2. Arquitectura de Datos y Principio Offline-First</h2>
-      <p>A diferencia de las plataformas financieras convencionales en la nube, Finny funciona de forma autónoma en el dispositivo:</p>
-      <ul>
-        <li><strong>Base de datos local:</strong> Finny utiliza tecnologías de almacenamiento local en el dispositivo (IndexedDB mediante Dexie.js y almacenamiento web local protegido) para gestionar tus registros.</li>
-        <li><strong>Sin cuentas en servidores de Finny:</strong> La app no requiere registro con usuario y contraseña en servidores propiedad de KerbeApps. No existe una base de datos centralizada de KerbeApps donde residan tus finanzas.</li>
-        <li><strong>Custodia del usuario:</strong> La custodia, el resguardo y la preservación de los datos recaen en el usuario y en las copias de seguridad que este decida generar.</li>
-      </ul>
-    </section>
-
-    <!-- 3. INFORMACIÓN TRATADA -->
-    <section>
-      <h2>3. Información Tratada y Finalidades</h2>
-      <p>Para garantizar el funcionamiento de la aplicación, se distinguen los siguientes tipos de datos y tratamientos:</p>
-      
-      <div class="table-container">
-        <table>
-          <thead>
-            <tr>
-              <th>Categoría de Datos</th>
-              <th>Descripción y Ejemplos</th>
-              <th>Dónde se Almacena / Procesa</th>
-              <th>Finalidad</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Datos Financieros Personales</strong></td>
-              <td>Monto de transacciones, categorías, conceptos/notas, saldos de cuentas, préstamos/deudas, suscripciones y metas de ahorro.</td>
-              <td>Exclusivamente local en el dispositivo (o en tu Google Drive personal si activas el respaldo).</td>
-              <td>Brindar la funcionalidad esencial de control y cálculo financiero personal.</td>
-            </tr>
-            <tr>
-              <td><strong>Preferencias de la Aplicación</strong></td>
-              <td>Moneda principal (USD, COP, EUR, etc.), idioma seleccionado, modo de tema (claro/oscuro), apodo local e intervalos de recordatorio.</td>
-              <td>Exclusivamente local en el almacenamiento del dispositivo.</td>
-              <td>Personalizar la interfaz y experiencia del usuario.</td>
-            </tr>
-            <tr>
-              <td><strong>Credenciales de Bloqueo Local</strong></td>
-              <td>Código PIN de 4 dígitos (almacenado localmente) y verificación biométrica de Android.</td>
-              <td>Procesado localmente por el sistema operativo Android (BiometricPrompt) y memoria del teléfono.</td>
-              <td>Proteger el acceso a la aplicación frente a terceros no autorizados.</td>
-            </tr>
-            <tr>
-              <td><strong>Identificadores Técnicos y Publicitarios</strong></td>
-              <td>Identificador de Publicidad de Google (AAID / GAID), dirección IP aproximada, métricas de carga e interacción con anuncios.</td>
-              <td>Procesados por Google AdMob (Google LLC) de conformidad con sus políticas.</td>
-              <td>Servir publicidad digital que financia la versión gratuita de la aplicación.</td>
-            </tr>
-            <tr>
-              <td><strong>Datos de Compras y Suscripciones</strong></td>
-              <td>ID de transacción de Google Play, estado de la suscripción o compra Lifetime, historial de pedidos.</td>
-              <td>Procesados y almacenados por Google Play Store (Google LLC).</td>
-              <td>Validar la licencia de Finny Pro y habilitar la experiencia sin anuncios.</td>
-            </tr>
-          </tbody>
-        </table>
+    <div class="mobile-nav" id="mobileNav">
+      <div class="mobile-lang-row">
+        <span data-es="Idioma" data-en="Language">Idioma</span>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-set-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
-    </section>
 
-    <!-- 4. SERVICIOS DE TERCEROS -->
-    <section>
-      <h2>4. Servicios de Proveedores Externos (Terceros)</h2>
-      <p>Finny se apoya en servicios tecnológicos de infraestructura de terceros reconocidos. Cada uno de estos proveedores procesa información bajo sus propias políticas de privacidad oficiales:</p>
-
-      <h3>A. Google AdMob (Google LLC)</h3>
-      <p>En la modalidad de acceso gratuito, Finny integra la red de publicidad digital <strong>Google AdMob</strong>. AdMob puede utilizar el Identificador de Publicidad de Android (AAID), datos de diagnóstico y datos de ubicación aproximada para servir publicidad contextual o personalizada.</p>
-      <ul>
-        <li><strong>Aislamiento estricto:</strong> Google AdMob no tiene acceso a tus transacciones, montos, categorías, saldos ni cuentas registrados en Finny.</li>
-        <li><strong>Control del usuario:</strong> Puedes restablecer tu Identificador de Publicidad o desactivar la personalización de anuncios en cualquier momento desde los ajustes de tu dispositivo Android (<em>Ajustes ➔ Google ➔ Anuncios</em>).</li>
-        <li><strong>Política oficial de Google:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a> y <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Cómo utiliza Google los datos al usar apps asociadas</a>.</li>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+        <li><a href="index.html#producto" data-es="Características" data-en="Features">Características</a></li>
+        <li><a href="privacy-policy.html" class="active" data-es="Política de Privacidad" data-en="Privacy Policy">Política de Privacidad</a></li>
+        <li><a href="terms-of-service.html" data-es="Términos y Condiciones" data-en="Terms of Service">Términos y Condiciones</a></li>
+        <li><a href="index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
       </ul>
+      <a href="https://play.google.com/store/apps/details?id=com.kerbeapps.finny" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;" data-es="Descargar en Google Play" data-en="Download on Google Play">
+        Descargar en Google Play
+      </a>
+    </div>
+  </header>
 
-      <h3>B. Google Play Billing (Google LLC)</h3>
-      <p>La contratación de suscripciones anuales o la compra del pase vitalicio (Finny Pro Lifetime) se realiza de forma exclusiva a través del sistema oficial de pagos dentro de la aplicación <strong>Google Play Billing</strong>.</p>
-      <ul>
-        <li>KerbeApps <strong>nunca recibe, procesa ni almacena números de tarjetas de crédito ni datos bancarios del usuario</strong>. Toda la pasarela es procesada directamente por Google Play bajo estándares PCI-DSS.</li>
-        <li>KerbeApps únicamente recibe de Google la confirmación del estado del pedido y un identificador de compra para activar las funciones premium en tu dispositivo.</li>
-      </ul>
+  <main>
+    <div class="doc-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+          <span>/</span>
+          <a href="index.html#legal" data-es="Marco Legal" data-en="Legal Center">Marco Legal</a>
+          <span>/</span>
+          <span data-es="Política de Privacidad" data-en="Privacy Policy">Política de Privacidad</span>
+        </div>
 
-      <h3>C. Google Drive y Google OAuth 2.0 (Google LLC)</h3>
-      <p>Finny ofrece una función <strong>opcional</strong> de copia de seguridad en la nube que utiliza la API de Google Drive:</p>
-      <ul>
-        <li><strong>Alcance restringido (Scope AppData):</strong> Finny solicita únicamente el alcance de permisos <code>https://www.googleapis.com/auth/drive.appdata</code>. Este permiso otorga acceso <strong>única y exclusivamente</strong> a una carpeta oculta de datos de la aplicación (<code>appDataFolder</code>) dentro de tu cuenta de Google Drive.</li>
-        <li><strong>Sin acceso a archivos personales:</strong> Finny no puede ver, leer, modificar ni eliminar ningún documento, foto o archivo personal existente en tu Google Drive.</li>
-        <li><strong>Cifrado previo:</strong> Antes de enviarse a Google Drive, la copia de seguridad se cifra localmente mediante algoritmo AES-256-GCM.</li>
-        <li><strong>Política de datos de Google API:</strong> Finny cumple con la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Política de Datos de Usuario de los Servicios de las API de Google</a>, incluidos los requisitos de uso limitado.</li>
-      </ul>
-    </section>
+        <div class="doc-hero-top">
+          <div>
+            <span class="kicker">
+              <span class="kicker-dot"></span>
+              <span data-es="Transparencia y Protección de Datos" data-en="Transparency & Data Protection">Transparencia y Protección de Datos</span>
+            </span>
+            <h1 data-es="Política de Privacidad de Finny" data-en="Finny Privacy Policy">Política de Privacidad de Finny</h1>
+            <p class="doc-meta" data-es="Última actualización: 11 de diciembre de 2026 • Desarrollador: KerbeApps • Jurisdicción: República del Ecuador" data-en="Last updated: December 11, 2026 • Developer: KerbeApps • Jurisdiction: Republic of Ecuador">Última actualización: 11 de diciembre de 2026 • Desarrollador: KerbeApps • Jurisdicción: República del Ecuador</p>
+          </div>
 
-    <!-- 5. ALMACENAMIENTO Y SEGURIDAD -->
-    <section>
-      <h2>5. Almacenamiento, Cifrado y Medidas de Seguridad</h2>
-      <p>KerbeApps implementa salvaguardas técnicas diseñadas para proteger la confidencialidad de tu información:</p>
-      <ul>
-        <li><strong>Cifrado Criptográfico AES-256-GCM:</strong> Las copias de seguridad exportadas en modo seguro y los respaldos subidos a Google Drive se cifran utilizando <strong>AES-GCM de 256 bits</strong> con derivación de clave <strong>PBKDF2-SHA256</strong> (100.000 iteraciones, vector de inicialización [IV] de 12 bytes y Salt aleatorio de 16 bytes generados mediante <code>crypto.getRandomValues</code>).</li>
-        <li><strong>Gestión de Llaves y Limitaciones:</strong>
+          <div class="doc-switcher" role="navigation" aria-label="Document switcher">
+            <a href="privacy-policy.html" class="active" data-es="Privacidad" data-en="Privacy">Privacidad</a>
+            <a href="terms-of-service.html" data-es="Términos" data-en="Terms">Términos</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPANISH VERSION -->
+    <div class="container doc-layout" data-lang-block="es">
+      <aside class="doc-toc" aria-label="Índice de contenido">
+        <div class="doc-toc-title">Contenido</div>
+        <ol>
+          <li><a href="#es-s1">1. Responsable del tratamiento</a></li>
+          <li><a href="#es-s2">2. Arquitectura Offline-First</a></li>
+          <li><a href="#es-s3">3. Información tratada</a></li>
+          <li><a href="#es-s4">4. Servicios de terceros</a></li>
+          <li><a href="#es-s5">5. Almacenamiento y seguridad</a></li>
+          <li><a href="#es-s6">6. Permisos de Android</a></li>
+          <li><a href="#es-s7">7. Versión gratuita y Finny Pro</a></li>
+          <li><a href="#es-s8">8. Derechos del usuario (LOPDP)</a></li>
+          <li><a href="#es-s9">9. Conservación y eliminación</a></li>
+          <li><a href="#es-s10">10. Menores de edad</a></li>
+          <li><a href="#es-s11">11. Modificaciones</a></li>
+          <li><a href="#es-s12">12. Contacto</a></li>
+        </ol>
+      </aside>
+
+      <div class="doc-body">
+        <div class="doc-summary">
+          <div class="doc-summary-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <p>
+            <strong>Resumen de Privacidad:</strong> Finny está diseñada bajo el principio de <strong>almacenamiento local ("offline-first")</strong>. Toda tu información financiera (gastos, ingresos, presupuestos, cuentas y deudas) se almacena y procesa exclusivamente en tu dispositivo. KerbeApps <strong>no dispone de servidores propios para recolectar tus movimientos, no accede a tus cuentas bancarias ni vende tu información a terceros bajo ninguna circunstancia</strong>.
+          </p>
+        </div>
+
+        <section id="es-s1" class="doc-section">
+          <h2>1. Identificación del Responsable del Tratamiento</h2>
+          <p>El responsable del desarrollo y publicación de la aplicación móvil <strong>Finny</strong> (<code>com.kerbeapps.finny</code>) es <strong>KerbeApps</strong>, con sede de operación en la <strong>República del Ecuador</strong>.</p>
+          <p>Para consultas, aclaraciones, ejercicio de derechos de privacidad o inquietudes relacionadas con el tratamiento de datos personales, ponemos a disposición nuestro canal oficial:</p>
           <ul>
-            <li><em>Cifrado Automático Finny:</em> Utiliza una llave maestra fija del motor interno de Finny que permite la restauración transparente en 1 toque en la app, manteniendo el archivo protegido contra lectura en computadoras o editores de texto.</li>
-            <li><em>Cifrado con Clave Personal (si se utiliza):</em> Si el usuario genera un archivo protegido por su propia contraseña y la olvida, es <strong>técnicamente imposible descifrar o recuperar los datos</strong> debido a la naturaleza matemática de AES-256. KerbeApps no almacena copias de tus contraseñas personales.</li>
+            <li><strong>Desarrollador:</strong> KerbeApps</li>
+            <li><strong>Correo electrónico de contacto y privacidad:</strong> <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a></li>
+            <li><strong>Ámbito legal de referencia:</strong> Ley Orgánica de Protección de Datos Personales (LOPDP) de la República del Ecuador y directrices de privacidad de Google Play Store.</li>
           </ul>
-        </li>
-        <li><strong>Protección de Acceso Local (Biometría y PIN):</strong> Finny permite configurar un bloqueo por PIN de 4 dígitos y huella dactilar mediante la API oficial <code>androidx.biometric.BiometricPrompt</code> de Android. Finny no recibe huellas dactilares ni patrones biométricos, solo la confirmación de autenticación exitosa enviada por el sistema operativo.</li>
-        <li><strong>Limitaciones de Seguridad:</strong> La seguridad del almacenamiento local depende también de la seguridad general de tu teléfono (evitar software malicioso, no usar dispositivos rooteados y mantener el bloqueo de pantalla activo).</li>
+        </section>
+
+        <section id="es-s2" class="doc-section">
+          <h2>2. Arquitectura de Datos y Principio Offline-First</h2>
+          <p>A diferencia de las plataformas financieras convencionales basadas en servidores centrales, Finny funciona de forma autónoma en el dispositivo:</p>
+          <ul>
+            <li><strong>Base de datos local:</strong> Finny utiliza almacenamiento local del dispositivo (IndexedDB mediante Dexie.js y preferencias locales protegidas) para gestionar tus registros.</li>
+            <li><strong>Sin cuentas en servidores de Finny:</strong> La aplicación no requiere registro con usuario ni contraseña en servidores de KerbeApps. No existe una base de datos centralizada donde residan tus finanzas.</li>
+            <li><strong>Custodia del usuario:</strong> La custodia, resguardo y preservación de los datos recaen en el usuario y en las copias de seguridad que decida generar.</li>
+          </ul>
+        </section>
+
+        <section id="es-s3" class="doc-section">
+          <h2>3. Información Tratada y Finalidades</h2>
+          <p>Para garantizar el funcionamiento de la aplicación, se distinguen las siguientes categorías de datos:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Categoría</th>
+                  <th>Descripción y Ejemplos</th>
+                  <th>Almacenamiento / Proceso</th>
+                  <th>Finalidad</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Datos Financieros Personales</strong></td>
+                  <td>Transacciones, categorías, notas, saldos de cuentas, préstamos, suscripciones, presupuestos y metas de ahorro.</td>
+                  <td>Exclusivamente local en el dispositivo (o cifrados en tu Google Drive personal si activas el respaldo).</td>
+                  <td>Brindar la funcionalidad esencial de control y cálculo financiero personal.</td>
+                </tr>
+                <tr>
+                  <td><strong>Preferencias de la Aplicación</strong></td>
+                  <td>Moneda principal, idioma (español/inglés), tema (claro/oscuro), modo privacidad, apodo local, tasas de cambio guardadas e intervalos de recordatorio.</td>
+                  <td>Exclusivamente local en el dispositivo (y en tu copia de seguridad si la creas).</td>
+                  <td>Personalizar la experiencia y restaurar tus ajustes cuando cambias de dispositivo.</td>
+                </tr>
+                <tr>
+                  <td><strong>Bloqueo Local</strong></td>
+                  <td>Código PIN de 4 dígitos (local) y verificación biométrica nativa de Android.</td>
+                  <td>Procesado localmente por el sistema operativo Android (BiometricPrompt) y memoria del teléfono.</td>
+                  <td>Proteger el acceso físico a la aplicación frente a terceros.</td>
+                </tr>
+                <tr>
+                  <td><strong>Identificadores Técnicos y Publicitarios</strong></td>
+                  <td>Identificador de Publicidad de Google (AAID / GAID), dirección IP aproximada y métricas técnicas de carga.</td>
+                  <td>Procesados por Google AdMob (Google LLC) conforme a sus políticas oficiales.</td>
+                  <td>Mostrar anuncios que financian la versión gratuita de Finny.</td>
+                </tr>
+                <tr>
+                  <td><strong>Compras y Suscripciones</strong></td>
+                  <td>ID de transacción de Google Play y estado de suscripción o pase vitalicio Finny Pro.</td>
+                  <td>Procesados y almacenados por Google Play Store (Google LLC).</td>
+                  <td>Validar la licencia Finny Pro y habilitar la experiencia sin anuncios.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="es-s4" class="doc-section">
+          <h2>4. Servicios de Proveedores Externos (Terceros)</h2>
+          <p>Finny integra servicios tecnológicos de terceros reconocidos para funcionalidades específicas. Cada proveedor trata la información técnica estrictamente bajo sus propias políticas oficiales:</p>
+
+          <h3>A. Google AdMob (Google LLC)</h3>
+          <p>En la modalidad gratuita, Finny integra <strong>Google AdMob</strong> para mostrar publicidad digital.</p>
+          <ul>
+            <li><strong>Aislamiento estricto:</strong> Google AdMob no tiene acceso a tus transacciones, montos, categorías, saldos ni cuentas registrados en Finny.</li>
+            <li><strong>Control del usuario:</strong> Puedes restablecer tu Identificador de Publicidad o desactivar anuncios personalizados en cualquier momento desde los ajustes de Android (<em>Ajustes &gt; Google &gt; Anuncios</em>).</li>
+            <li><strong>Documentación oficial:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a> y <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">Uso de datos publicitarios de Google</a>.</li>
+          </ul>
+
+          <h3>B. Google Play Billing (Google LLC)</h3>
+          <p>La adquisición de la suscripción anual o del pase vitalicio (Finny Pro Lifetime) se procesa exclusivamente mediante <strong>Google Play Billing</strong>.</p>
+          <ul>
+            <li>KerbeApps <strong>nunca recibe, procesa ni almacena números de tarjetas ni datos bancarios</strong>. Todas las transacciones se gestionan en la pasarela segura de Google Play bajo estándares PCI-DSS.</li>
+            <li>KerbeApps recibe únicamente la confirmación del estado de la licencia para desbloquear la experiencia sin publicidad.</li>
+          </ul>
+
+          <h3>C. Google Drive y Google OAuth 2.0 (Google LLC)</h3>
+          <p>Finny ofrece una función <strong>opcional</strong> de respaldo manual o automático programable en tu cuenta personal de Google Drive:</p>
+          <ul>
+            <li><strong>Alcance restringido (<code>drive.appdata</code>):</strong> Finny solicita exclusivamente el permiso <code>https://www.googleapis.com/auth/drive.appdata</code>, que otorga acceso únicamente a la carpeta oculta propia de la aplicación (<code>appDataFolder</code>).</li>
+            <li><strong>Sin acceso a archivos personales:</strong> Finny no puede ver, leer, modificar ni eliminar ningún documento, foto o carpeta personal de tu Google Drive.</li>
+            <li><strong>Cifrado local previo:</strong> Antes de transmitirse a Google Drive, el respaldo se cifra en tu dispositivo mediante AES-256-GCM.</li>
+            <li><strong>Cumplimiento de Uso Limitado:</strong> El uso de la información recibida de las API de Google por parte de Finny cumple con la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Política de Datos de Usuario de los Servicios de las API de Google</a>, incluidos los requisitos de Uso Limitado.</li>
+          </ul>
+
+          <h3>D. Consulta Opcional de Tasas Oficiales Referenciales (BCV)</h3>
+          <p>Únicamente cuando el usuario selecciona la moneda Bolívar venezolano (<code>VES</code>) y solicita actualizar las tasas oficiales, Finny realiza una petición anónima de solo lectura a un servicio público de tasas oficiales (DolarAPI — endpoints oficiales del BCV para USD y EUR). En dicha consulta <strong>no se envía ningún dato personal, cuenta, saldo ni identificador del usuario</strong>.</p>
+        </section>
+
+        <section id="es-s5" class="doc-section">
+          <h2>5. Almacenamiento, Cifrado y Medidas de Seguridad</h2>
+          <p>KerbeApps implementa medidas técnicas orientadas a resguardar la confidencialidad de tus registros:</p>
+          <ul>
+            <li><strong>Cifrado AES-256-GCM:</strong> Las copias de seguridad exportadas en modo seguro y los respaldos en Google Drive se cifran con <strong>AES-GCM de 256 bits</strong> y derivación de clave <strong>PBKDF2-SHA256</strong> (100.000 iteraciones, IV aleatorio de 12 bytes y Salt aleatorio de 16 bytes).</li>
+            <li><strong>Modos de cifrado:</strong>
+              <ul>
+                <li><em>Cifrado Automático Finny:</em> Protege el archivo fuera de la app permitiendo restauración directa en un toque desde Finny.</li>
+                <li><em>Cifrado con Contraseña Personal:</em> Si proteges un respaldo con tu propia contraseña y la olvidas, es <strong>matemáticamente imposible recuperar los datos</strong>. KerbeApps no conoce ni guarda tus contraseñas.</li>
+              </ul>
+            </li>
+            <li><strong>Bloqueo Local (Biometría y PIN):</strong> La autenticación biométrica utiliza <code>androidx.biometric.BiometricPrompt</code> de Android. Finny nunca accede a tus huellas dactilares, solo recibe la confirmación de validación del sistema operativo.</li>
+            <li><strong>Seguridad del dispositivo:</strong> La protección del almacenamiento local depende también del buen estado de seguridad de tu teléfono (bloqueo de pantalla activo y sistema operativo sin alteraciones no autorizadas).</li>
+          </ul>
+        </section>
+
+        <section id="es-s6" class="doc-section">
+          <h2>6. Permisos de Android Solicitados</h2>
+          <p>Finny solicita únicamente los permisos estrictamente necesarios:</p>
+          <ul>
+            <li><code>android.permission.INTERNET</code>: Necesario para sincronización opcional con Google Drive, consulta opcional de tasas oficiales BCV (solo en modo VES), validación de Google Play Billing y anuncios en versión gratuita.</li>
+            <li><code>android.permission.POST_NOTIFICATIONS</code>: Utilizado en Android 13 o superior para mostrar recordatorios locales configurados por el usuario.</li>
+            <li><code>android.permission.SCHEDULE_EXACT_ALARM</code> y <code>USE_EXACT_ALARM</code>: Utilizados para programar recordatorios a la hora exacta elegida por el usuario.</li>
+            <li><code>android.permission.RECEIVE_BOOT_COMPLETED</code>: Permite restablecer recordatorios locales programados al reiniciar el teléfono.</li>
+            <li><code>android.permission.READ_EXTERNAL_STORAGE</code> / <code>WRITE_EXTERNAL_STORAGE</code>: Limitados a Android 10 o inferior exclusivamente para exportar o leer respaldos (<code>.json</code>) y reportes (<code>.csv</code>).</li>
+          </ul>
+        </section>
+
+        <section id="es-s7" class="doc-section">
+          <h2>7. Modelos de Uso: Versión Gratuita y Finny Pro</h2>
+          <ul>
+            <li><strong>Versión Gratuita:</strong> Acceso completo a la gestión de cuentas, transacciones, categorías, presupuestos y copias de seguridad, respaldada por publicidad de Google AdMob.</li>
+            <li><strong>Finny Pro (Suscripción Anual):</strong> Elimina la publicidad durante 12 meses continuos mediante Google Play Billing y puede cancelarse en cualquier momento.</li>
+            <li><strong>Finny Pro (Pase Vitalicio / Lifetime):</strong> Elimina la publicidad de forma permanente con un pago único vinculado a tu cuenta de Google Play.</li>
+          </ul>
+        </section>
+
+        <section id="es-s8" class="doc-section">
+          <h2>8. Derechos de Privacidad del Usuario (LOPDP Ecuador)</h2>
+          <p>De conformidad con la <strong>Ley Orgánica de Protección de Datos Personales (LOPDP) de la República del Ecuador</strong>, reconocemos tus derechos como titular de datos:</p>
+          <ul>
+            <li><strong>Acceso (Art. 21):</strong> Puedes consultar la totalidad de tus registros en cualquier momento directamente en Finny.</li>
+            <li><strong>Rectificación y Actualización (Art. 22):</strong> Puedes editar o corregir cualquier movimiento, cuenta o configuración desde la app.</li>
+            <li><strong>Eliminación (Art. 23):</strong> Puedes borrar registros individuales o purgar toda la base de datos local mediante <em>Ajustes &gt; Restablecer Datos de la App</em>.</li>
+            <li><strong>Oposición (Art. 24):</strong> Puedes desactivar los anuncios personalizados desde la configuración de tu cuenta de Google.</li>
+            <li><strong>Portabilidad (Art. 25):</strong> Puedes exportar todos tus datos en formatos estructurados (<code>.json</code> y <code>.csv</code>).</li>
+            <li><strong>Suspensión (Art. 26):</strong> Puedes desvincular Google Drive y desactivar respaldos automáticos en cualquier momento.</li>
+          </ul>
+          <p>Para solicitudes formales relacionadas con privacidad, escríbenos a <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a>.</p>
+        </section>
+
+        <section id="es-s9" class="doc-section">
+          <h2>9. Conservación, Eliminación y Revocación de Datos</h2>
+          <ul>
+            <li><strong>Datos locales:</strong> Se eliminan de inmediato al usar <em>Ajustes &gt; Restablecer Datos de la App</em> o al desinstalar Finny del dispositivo.</li>
+            <li><strong>Copias en Google Drive:</strong> Puedes eliminar tu archivo oculto (<code>finny_backup.json</code>) desde Google Drive web en <em>Configuración &gt; Administrar aplicaciones &gt; Finny &gt; Eliminar datos ocultos de la aplicación</em>.</li>
+            <li><strong>Revocación de permisos de Google:</strong> Puedes retirar el acceso de Finny en cualquier momento desde <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
+            <li><strong>Registros de facturación:</strong> El historial de pagos en Google Play se rige por las políticas de retención de Google LLC.</li>
+          </ul>
+        </section>
+
+        <section id="es-s10" class="doc-section">
+          <h2>10. Privacidad de Menores de Edad</h2>
+          <p>Finny está dirigida a personas adultas y jóvenes con discernimiento financiero. No está orientada a menores de 13 años (o la edad mínima legal aplicable en tu país) y no recopilamos deliberadamente información personal de menores. Si eres padre, madre o tutor y consideras que un menor nos ha proporcionado información, contáctanos para asistirte de inmediato.</p>
+        </section>
+
+        <section id="es-s11" class="doc-section">
+          <h2>11. Modificaciones a esta Política</h2>
+          <p>KerbeApps puede actualizar esta Política de Privacidad para reflejar mejoras técnicas, nuevas funciones o actualizaciones regulatorias. La fecha indicada en la parte superior reflejará siempre la versión vigente.</p>
+        </section>
+
+        <section id="es-s12" class="doc-section">
+          <h2>12. Contacto</h2>
+          <p>Para cualquier consulta, solicitud o comentario sobre esta Política de Privacidad:</p>
+          <ul>
+            <li><strong>Correo electrónico:</strong> <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a></li>
+            <li><strong>Desarrollador:</strong> KerbeApps</li>
+            <li><strong>Ubicación:</strong> República del Ecuador</li>
+          </ul>
+        </section>
+
+        <div class="doc-bottom-nav">
+          <a href="index.html" class="btn btn-secondary">Volver al Inicio</a>
+          <a href="terms-of-service.html" class="btn btn-primary">Leer Términos y Condiciones</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENGLISH VERSION -->
+    <div class="container doc-layout" data-lang-block="en">
+      <aside class="doc-toc" aria-label="Table of contents">
+        <div class="doc-toc-title">Contents</div>
+        <ol>
+          <li><a href="#en-s1">1. Data controller</a></li>
+          <li><a href="#en-s2">2. Offline-first architecture</a></li>
+          <li><a href="#en-s3">3. Data processed & purposes</a></li>
+          <li><a href="#en-s4">4. Third-party services</a></li>
+          <li><a href="#en-s5">5. Storage & security</a></li>
+          <li><a href="#en-s6">6. Android permissions</a></li>
+          <li><a href="#en-s7">7. Free version & Finny Pro</a></li>
+          <li><a href="#en-s8">8. User privacy rights</a></li>
+          <li><a href="#en-s9">9. Retention & deletion</a></li>
+          <li><a href="#en-s10">10. Children's privacy</a></li>
+          <li><a href="#en-s11">11. Policy updates</a></li>
+          <li><a href="#en-s12">12. Contact</a></li>
+        </ol>
+      </aside>
+
+      <div class="doc-body">
+        <div class="doc-summary">
+          <div class="doc-summary-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <p>
+            <strong>Privacy Summary:</strong> Finny is engineered under a <strong>local-first ("offline-first")</strong> principle. All of your financial records (expenses, income, budgets, accounts, and debts) are stored and processed exclusively on your own device. KerbeApps <strong>does not operate proprietary servers to collect your transactions, does not access your bank accounts, and never sells your personal or financial information to third parties</strong>.
+          </p>
+        </div>
+
+        <section id="en-s1" class="doc-section">
+          <h2>1. Data Controller Identification</h2>
+          <p>The developer and publisher responsible for the mobile application <strong>Finny</strong> (<code>com.kerbeapps.finny</code>) is <strong>KerbeApps</strong>, operating from the <strong>Republic of Ecuador</strong>.</p>
+          <p>For questions, clarifications, privacy rights requests, or data protection inquiries, please reach out through our official channel:</p>
+          <ul>
+            <li><strong>Developer:</strong> KerbeApps</li>
+            <li><strong>Contact & privacy email:</strong> <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a></li>
+            <li><strong>Reference legal framework:</strong> Organic Law on Personal Data Protection (LOPDP) of Ecuador and Google Play Store privacy guidelines.</li>
+          </ul>
+        </section>
+
+        <section id="en-s2" class="doc-section">
+          <h2>2. Data Architecture & Offline-First Principle</h2>
+          <p>Unlike cloud-centric financial platforms, Finny operates autonomously on your device:</p>
+          <ul>
+            <li><strong>Local database:</strong> Finny uses local on-device storage (IndexedDB via Dexie.js and local preferences) to store your financial records.</li>
+            <li><strong>No KerbeApps accounts or servers:</strong> The app requires no registration or login on KerbeApps servers. There is no centralized KerbeApps database storing your personal finances.</li>
+            <li><strong>User custody:</strong> Custody, preservation, and periodic backup of your records remain under your direct control.</li>
+          </ul>
+        </section>
+
+        <section id="en-s3" class="doc-section">
+          <h2>3. Information Processed & Purposes</h2>
+          <p>To deliver the application's functionality, data falls into the following categories:</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Description & Examples</th>
+                  <th>Storage / Processing</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Personal Financial Records</strong></td>
+                  <td>Transactions, categories, notes, account balances, loans, subscriptions, budgets, and savings goals.</td>
+                  <td>Exclusively local on your device (or encrypted in your personal Google Drive if you enable backups).</td>
+                  <td>Deliver core personal finance tracking and calculations.</td>
+                </tr>
+                <tr>
+                  <td><strong>Application Preferences</strong></td>
+                  <td>Primary currency, language (Spanish/English), theme (light/dark), privacy mode, local nickname, saved exchange rates, and reminder schedules.</td>
+                  <td>Exclusively local on your device (and inside your backup file if created).</td>
+                  <td>Personalize the app and restore your setup when switching devices.</td>
+                </tr>
+                <tr>
+                  <td><strong>Local Access Lock</strong></td>
+                  <td>4-digit PIN code (stored locally) and native Android biometric verification.</td>
+                  <td>Processed locally by Android (BiometricPrompt) and on-device storage.</td>
+                  <td>Protect physical access to the app on your device.</td>
+                </tr>
+                <tr>
+                  <td><strong>Technical & Advertising Identifiers</strong></td>
+                  <td>Google Advertising ID (AAID / GAID), approximate IP address, and ad load diagnostics.</td>
+                  <td>Processed by Google AdMob (Google LLC) under its official policies.</td>
+                  <td>Serve advertisements that support the free tier of Finny.</td>
+                </tr>
+                <tr>
+                  <td><strong>Purchases & Subscriptions</strong></td>
+                  <td>Google Play order ID and status of Finny Pro Annual or Lifetime entitlement.</td>
+                  <td>Processed and maintained by Google Play Store (Google LLC).</td>
+                  <td>Validate Finny Pro entitlements and disable advertisements.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="en-s4" class="doc-section">
+          <h2>4. Third-Party Services</h2>
+          <p>Finny relies on recognized third-party infrastructure for specific features. Each provider processes technical data solely under its own official privacy policy:</p>
+
+          <h3>A. Google AdMob (Google LLC)</h3>
+          <p>In the free version, Finny integrates <strong>Google AdMob</strong> to serve digital advertising.</p>
+          <ul>
+            <li><strong>Strict financial isolation:</strong> Google AdMob never accesses your transactions, amounts, categories, balances, or accounts stored in Finny.</li>
+            <li><strong>User control:</strong> You may reset your Advertising ID or opt out of personalized ads at any time in Android settings (<em>Settings &gt; Google &gt; Ads</em>).</li>
+            <li><strong>Official documentation:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer">How Google uses advertising data</a>.</li>
+          </ul>
+
+          <h3>B. Google Play Billing (Google LLC)</h3>
+          <p>Annual subscriptions and Finny Pro Lifetime purchases are processed exclusively through <strong>Google Play Billing</strong>.</p>
+          <ul>
+            <li>KerbeApps <strong>never receives, processes, or stores credit card numbers or banking details</strong>. All payments are handled directly by Google Play under PCI-DSS standards.</li>
+            <li>KerbeApps only receives purchase entitlement confirmation to unlock the ad-free experience.</li>
+          </ul>
+
+          <h3>C. Google Drive & Google OAuth 2.0 (Google LLC)</h3>
+          <p>Finny provides an <strong>optional</strong> manual or scheduled cloud backup feature using your personal Google Drive:</p>
+          <ul>
+            <li><strong>Restricted scope (<code>drive.appdata</code>):</strong> Finny requests strictly <code>https://www.googleapis.com/auth/drive.appdata</code>, granting access solely to Finny's hidden application data folder (<code>appDataFolder</code>).</li>
+            <li><strong>No access to personal files:</strong> Finny cannot view, read, modify, or delete any personal documents, photos, or folders in your Google Drive.</li>
+            <li><strong>Client-side encryption:</strong> Before uploading to Google Drive, backups are encrypted locally on your device using AES-256-GCM.</li>
+            <li><strong>Limited Use compliance:</strong> Finny's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+          </ul>
+
+          <h3>D. Optional Official Reference Rate Lookup (BCV)</h3>
+          <p>Only when a user selects Venezuelan Bolívar (<code>VES</code>) and requests an official rate refresh does Finny make an anonymous read-only request to a public reference rate endpoint (DolarAPI — official BCV USD and EUR rates). <strong>No personal data, accounts, balances, or user identifiers are transmitted</strong> in this request.</p>
+        </section>
+
+        <section id="en-s5" class="doc-section">
+          <h2>5. Storage, Encryption & Security Measures</h2>
+          <p>KerbeApps applies technical safeguards designed to protect the confidentiality of your records:</p>
+          <ul>
+            <li><strong>AES-256-GCM Encryption:</strong> Secure local backups and Google Drive backups are encrypted with <strong>256-bit AES-GCM</strong> using <strong>PBKDF2-SHA256</strong> key derivation (100,000 iterations, random 12-byte IV, and random 16-byte Salt).</li>
+            <li><strong>Encryption modes:</strong>
+              <ul>
+                <li><em>Finny Automatic Encryption:</em> Protects exported files outside the app while allowing seamless one-tap restoration inside Finny.</li>
+                <li><em>Personal Password Encryption:</em> If you encrypt a backup with your own custom password and forget it, it is <strong>mathematically impossible to recover the data</strong>. KerbeApps never stores your passwords.</li>
+              </ul>
+            </li>
+            <li><strong>Local Lock (Biometrics & PIN):</strong> Biometric authentication uses Android's official <code>androidx.biometric.BiometricPrompt</code> API. Finny never accesses fingerprint data and only receives the OS authentication result.</li>
+            <li><strong>Device security:</strong> Local storage security also depends on maintaining your device's general security (screen lock enabled and unaltered OS).</li>
+          </ul>
+        </section>
+
+        <section id="en-s6" class="doc-section">
+          <h2>6. Android Permissions Requested</h2>
+          <p>Finny requests only permissions strictly required for its features:</p>
+          <ul>
+            <li><code>android.permission.INTERNET</code>: Used for optional Google Drive backup sync, optional official BCV rate updates (VES mode only), Google Play Billing verification, and free-tier ads.</li>
+            <li><code>android.permission.POST_NOTIFICATIONS</code>: Used on Android 13+ to display user-configured local reminders.</li>
+            <li><code>android.permission.SCHEDULE_EXACT_ALARM</code> and <code>USE_EXACT_ALARM</code>: Used to trigger daily reminders at the exact time chosen by the user.</li>
+            <li><code>android.permission.RECEIVE_BOOT_COMPLETED</code>: Restores scheduled local reminders after device reboot.</li>
+            <li><code>android.permission.READ_EXTERNAL_STORAGE</code> / <code>WRITE_EXTERNAL_STORAGE</code>: Restricted to Android 10 and lower solely for saving or reading backup (<code>.json</code>) and report (<code>.csv</code>) files.</li>
+          </ul>
+        </section>
+
+        <section id="en-s7" class="doc-section">
+          <h2>7. Usage Models: Free Version & Finny Pro</h2>
+          <ul>
+            <li><strong>Free Version:</strong> Full access to account tracking, transactions, categories, budgets, and backups, supported by Google AdMob advertisements.</li>
+            <li><strong>Finny Pro (Annual Subscription):</strong> Removes all ads for 12 continuous months via Google Play Billing and may be canceled at any time.</li>
+            <li><strong>Finny Pro (Lifetime Pass):</strong> Permanently removes ads via a one-time purchase linked to your Google Play account.</li>
+          </ul>
+        </section>
+
+        <section id="en-s8" class="doc-section">
+          <h2>8. User Privacy Rights (LOPDP Ecuador)</h2>
+          <p>In accordance with Ecuador's <strong>Organic Law on Personal Data Protection (LOPDP)</strong>, we uphold your rights as a data subject:</p>
+          <ul>
+            <li><strong>Access (Art. 21):</strong> View all of your stored records directly inside Finny at any time.</li>
+            <li><strong>Rectification & Update (Art. 22):</strong> Edit or correct any transaction, account, or setting directly in the app.</li>
+            <li><strong>Erasure (Art. 23):</strong> Delete individual entries or wipe the entire local database via <em>Settings &gt; Reset App Data</em>.</li>
+            <li><strong>Objection (Art. 24):</strong> Opt out of personalized advertising through your Google account settings.</li>
+            <li><strong>Portability (Art. 25):</strong> Export all of your records in structured formats (<code>.json</code> and <code>.csv</code>).</li>
+            <li><strong>Suspension (Art. 26):</strong> Disconnect Google Drive and disable automatic backups at any time.</li>
+          </ul>
+          <p>For formal privacy inquiries, contact us at <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a>.</p>
+        </section>
+
+        <section id="en-s9" class="doc-section">
+          <h2>9. Data Retention, Deletion & Revocation</h2>
+          <ul>
+            <li><strong>Local data:</strong> Immediately erased via <em>Settings &gt; Reset App Data</em> or by uninstalling Finny from your Android device.</li>
+            <li><strong>Google Drive backups:</strong> Delete your hidden backup file (<code>finny_backup.json</code>) from Google Drive on the web via <em>Settings &gt; Manage apps &gt; Finny &gt; Delete hidden app data</em>.</li>
+            <li><strong>Revoking Google permissions:</strong> Revoke Finny's authorization at any time at <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
+            <li><strong>Billing records:</strong> Google Play purchase records are governed by Google LLC's legal retention policies.</li>
+          </ul>
+        </section>
+
+        <section id="en-s10" class="doc-section">
+          <h2>10. Children's Privacy</h2>
+          <p>Finny is intended for adults and young adults managing personal finances. It is not directed at children under 13 (or the minimum legal age in your jurisdiction), and we do not knowingly collect personal information from children. If a parent or guardian believes a child has provided us with information, please contact us promptly.</p>
+        </section>
+
+        <section id="en-s11" class="doc-section">
+          <h2>11. Changes to This Policy</h2>
+          <p>KerbeApps may update this Privacy Policy to reflect technical improvements, new features, or regulatory updates. The "Last updated" date at the top always indicates the current version.</p>
+        </section>
+
+        <section id="en-s12" class="doc-section">
+          <h2>12. Contact</h2>
+          <p>For questions, requests, or feedback regarding this Privacy Policy:</p>
+          <ul>
+            <li><strong>Email:</strong> <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a></li>
+            <li><strong>Developer:</strong> KerbeApps</li>
+            <li><strong>Location:</strong> Republic of Ecuador</li>
+          </ul>
+        </section>
+
+        <div class="doc-bottom-nav">
+          <a href="index.html" class="btn btn-secondary">Back to Home</a>
+          <a href="terms-of-service.html" class="btn btn-primary">Read Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <span data-html-es="<strong>KerbeApps</strong> © 2026 • Todos los derechos reservados." data-html-en="<strong>KerbeApps</strong> © 2026 • All rights reserved."><strong>KerbeApps</strong> © 2026 • Todos los derechos reservados.</span>
+        <small data-es="Finny: Finanzas Personales • Política de Privacidad oficial." data-en="Finny: Personal Finance • Official Privacy Policy.">Finny: Finanzas Personales • Política de Privacidad oficial.</small>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+        <li><a href="privacy-policy.html" data-es="Política de Privacidad" data-en="Privacy Policy">Política de Privacidad</a></li>
+        <li><a href="terms-of-service.html" data-es="Términos y Condiciones" data-en="Terms of Service">Términos y Condiciones</a></li>
+        <li><a href="mailto:soporte.kerbeapps@gmail.com" data-es="Contacto" data-en="Contact">Contacto</a></li>
       </ul>
-    </section>
+    </div>
+  </footer>
 
-    <!-- 6. PERMISOS DEL DISPOSITIVO -->
-    <section>
-      <h2>6. Permisos de Android Solicitados</h2>
-      <p>Finny solicita únicamente los permisos estrictamente necesarios para su funcionamiento:</p>
-      <ul>
-        <li><code>android.permission.INTERNET</code>: Requerido para sincronizar copias de seguridad con Google Drive (cuando el usuario lo solicita) y cargar anuncios de Google AdMob.</li>
-        <li><code>android.permission.POST_NOTIFICATIONS</code>: Requerido en Android 13+ para mostrar notificaciones locales de recordatorio diario para registrar gastos.</li>
-        <li><code>android.permission.SCHEDULE_EXACT_ALARM</code> y <code>USE_EXACT_ALARM</code>: Utilizados para programar recordatorios diarios a una hora exacta especificada por el usuario.</li>
-        <li><code>android.permission.RECEIVE_BOOT_COMPLETED</code>: Permite restablecer los recordatorios configurados cuando el teléfono se reinicia.</li>
-        <li><code>android.permission.READ_EXTERNAL_STORAGE</code> / <code>WRITE_EXTERNAL_STORAGE</code>: Limitados a versiones antiguas de Android (Android 10 o inferior) exclusivamente para guardar y leer archivos de respaldo (.json) e informes (.csv) en la carpeta de Descargas del dispositivo.</li>
-      </ul>
-    </section>
-
-    <!-- 7. PLANES Y MODELO COMERCIAL -->
-    <section>
-      <h2>7. Modelos de Uso: Versión Gratuita y Finny Pro</h2>
-      <ul>
-        <li><strong>Versión Gratuita:</strong> Acceso completo a las funciones de registro financiero, categorías, cuentas, presupuestos y respaldos, con inserción de espacios publicitarios gestionados por Google AdMob.</li>
-        <li><strong>Finny Pro (Suscripción Anual):</strong> Elimina la publicidad durante 12 meses continuos. Se factura de forma recurrente a través de Google Play Billing y puede cancelarse en cualquier momento.</li>
-        <li><strong>Finny Pro (Pase de por Vida / Lifetime):</strong> Elimina la publicidad de forma permanente con un pago único, vinculado a la cuenta de Google Play del usuario.</li>
-      </ul>
-      <p><em>Nota sobre el estado de integración:</em> La arquitectura de planes comerciales y publicidad está diseñada para su distribución en Google Play; las librerías de Google AdMob y Google Play Billing se incorporan de acuerdo con las versiones de lanzamiento publicadas en la tienda.</p>
-    </section>
-
-    <!-- 8. DERECHOS ECUADOR (LOPDP) -->
-    <section>
-      <h2>8. Derechos de Privacidad del Usuario (LOPDP Ecuador)</h2>
-      <p>De conformidad con la <strong>Ley Orgánica de Protección de Datos Personales (LOPDP) de la República del Ecuador</strong>, reconocemos y respetamos los derechos que te asisten como titular de datos:</p>
-      <ul>
-        <li><strong>Derecho de Acceso (Art. 21 LOPDP):</strong> Puedes consultar en cualquier momento la totalidad de tus datos financieros directamente en la interfaz de la app.</li>
-        <li><strong>Derecho de Rectificación y Actualización (Art. 22 LOPDP):</strong> Puedes editar, corregir o actualizar cualquier registro, cuenta o transacción directamente desde Finny.</li>
-        <li><strong>Derecho de Eliminación (Art. 23 LOPDP):</strong> Puedes borrar transacciones específicas, eliminar cuentas o borrar toda la base de datos local usando el botón <em>«Restablecer Datos de la App»</em> en Configuración.</li>
-        <li><strong>Derecho de Oposición (Art. 24 LOPDP):</strong> Puedes oponerte a la publicidad personalizada desactivando los anuncios personalizados en los ajustes de tu cuenta de Google.</li>
-        <li><strong>Derecho a la Portabilidad (Art. 25 LOPDP):</strong> Puedes descargar y portar todos tus datos en formatos estructurados y legibles por máquina (.json y .csv) mediante las opciones de exportación de la app.</li>
-        <li><strong>Derecho de Suspensión (Art. 26 LOPDP):</strong> Puedes detener cualquier sincronización externa desvinculando Google Drive en cualquier momento.</li>
-      </ul>
-      <p>Para formular consultas o solicitudes formales sobre tus datos, puedes escribir a <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a>. Ten en cuenta que, al tratarse de una arquitectura local donde KerbeApps no almacena tus datos en servidores propios, el ejercicio de eliminación, rectificación y portabilidad lo realizas de manera autónoma e inmediata desde la propia aplicación.</p>
-    </section>
-
-    <!-- 9. CONSERVACIÓN Y ELIMINACIÓN -->
-    <section>
-      <h2>9. Conservación, Eliminación y Revocación de Datos</h2>
-      <ul>
-        <li><strong>Eliminación de Datos Locales:</strong> Puedes purgar todos los registros de Finny tocando <em>Ajustes ➔ Restablecer Datos de la App</em>. Esta acción borra de inmediato todas las transacciones, cuentas, presupuestos y metas de la memoria interna.</li>
-        <li><strong>Desinstalación de la App:</strong> Al desinstalar Finny de tu dispositivo Android, el sistema operativo elimina la base de datos local de la aplicación.</li>
-        <li><strong>Eliminación de Copias en Google Drive:</strong> Puedes eliminar tu archivo de copia de seguridad (<code>finny_backup.json</code>) accediendo a tu cuenta de Google en la web: <em>Configuración de Google Drive ➔ Administrar aplicaciones ➔ Finny ➔ Opciones ➔ Eliminar datos ocultos de la aplicación</em>.</li>
-        <li><strong>Revocación de Permisos de Google:</strong> Puedes retirar la autorización de acceso concedida a Finny en cualquier momento visitando <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">myaccount.google.com/permissions</a>.</li>
-        <li><strong>Datos de Compras en Google Play:</strong> La información de compras y suscripciones se rige por las políticas de retención contable y legal de Google LLC, las cuales escapan al control de KerbeApps.</li>
-      </ul>
-    </section>
-
-    <!-- 10. MENORES -->
-    <section>
-      <h2>10. Privacidad de Menores de Edad</h2>
-      <p>Finny está orientada a la gestión financiera de personas adultas y jóvenes con discernimiento económico. La aplicación no está dirigida conscientemente a menores de 13 años (o la edad mínima legal en tu jurisdicción). No recopilamos deliberadamente información de niños. Si un padre o tutor toma conocimiento de que un menor nos ha provisto información sin su consentimiento, puede contactarnos para tomar las medidas correctivas correspondientes.</p>
-    </section>
-
-    <!-- 11. CAMBIOS -->
-    <section>
-      <h2>11. Modificaciones a esta Política</h2>
-      <p>KerbeApps se reserva el derecho de modificar o actualizar esta Política de Privacidad para reflejar cambios en la aplicación, nuevas características o reformas en el marco legal aplicable. La fecha de «Última actualización» al inicio del documento reflejará la versión vigente. Te recomendamos revisar esta política periódicamente desde la pantalla de Ajustes de la aplicación.</p>
-    </section>
-
-    <!-- 12. CONTACTO -->
-    <section>
-      <h2>12. Contacto</h2>
-      <p>Para consultas, quejas o comentarios respecto a esta Política de Privacidad o las prácticas de protección de datos de Finny:</p>
-      <ul>
-        <li><strong>Correo electrónico:</strong> <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a></li>
-        <li><strong>Desarrollador:</strong> KerbeApps</li>
-        <li><strong>Ubicación:</strong> Ecuador</li>
-      </ul>
-    </section>
-
-    <footer>
-      <p>Finny © 2026 KerbeApps • Todos los derechos reservados</p>
-    </footer>
-  </div>
+  <script src="site.js"></script>
 </body>
 </html>

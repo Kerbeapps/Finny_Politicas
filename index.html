@@ -3,894 +3,299 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KerbeApps • Innovación y Utilidades Móviles con Privacidad</title>
-  <meta name="description" content="KerbeApps desarrolla aplicaciones móviles diseñadas para mejorar tu productividad y bienestar financiero sin comprometer tu privacidad. Creadores de Finny.">
-  <meta name="theme-color" content="#0f172a">
-  <meta property="og:title" content="KerbeApps • Finny - Finanzas y Gastos">
-  <meta property="og:description" content="Control de gastos, presupuestos inteligentes y total privacidad offline.">
+  <title data-es="Finny por KerbeApps — Finanzas Personales con Privacidad Local" data-en="Finny by KerbeApps — Personal Finance with Local Privacy">Finny por KerbeApps — Finanzas Personales con Privacidad Local</title>
+  <meta name="description" content="Finny es una aplicación de finanzas personales para Android desarrollada por KerbeApps. Arquitectura 100% local (offline-first), respaldo cifrado AES-256 y total transparencia legal.">
+  <meta name="theme-color" content="#090d16">
+  <meta property="og:title" content="Finny — Personal Finance by KerbeApps">
+  <meta property="og:description" content="Offline-first personal finance, multi-currency control, and optional AES-256 encrypted Google Drive backups.">
   <meta property="og:type" content="website">
-
-  <style>
-    :root {
-      --primary: #10b981;
-      --primary-hover: #059669;
-      --primary-light: rgba(16, 185, 129, 0.12);
-      --indigo: #6366f1;
-      --indigo-hover: #4f46e5;
-      --indigo-light: rgba(99, 102, 241, 0.12);
-      --bg: #090d16;
-      --bg-surface: #0f172a;
-      --card-bg: #162032;
-      --card-border: #1e293b;
-      --card-hover-border: #334155;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-subtle: #64748b;
-      --border: #1e293b;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Ambient background glow */
-    .glow-bg {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 1100px;
-      height: 520px;
-      background: radial-gradient(circle at 50% 15%, rgba(16, 185, 129, 0.12) 0%, rgba(99, 102, 241, 0.08) 45%, transparent 70%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-      position: relative;
-      z-index: 1;
-      width: 100%;
-    }
-
-    /* Navbar */
-    nav {
-      padding: 24px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-      backdrop-filter: blur(12px);
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background: rgba(9, 13, 22, 0.85);
-    }
-
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: inherit;
-    }
-
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 900;
-      font-size: 20px;
-      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
-    }
-
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-name {
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.4px;
-      color: #fff;
-    }
-
-    .brand-tag {
-      font-size: 11px;
-      color: var(--primary);
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      list-style: none;
-    }
-
-    .nav-links a {
-      color: var(--text-muted);
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 500;
-      transition: color 0.2s ease;
-    }
-
-    .nav-links a:hover {
-      color: #fff;
-    }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 16px;
-      border-radius: 9999px;
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      color: var(--primary) !important;
-      font-weight: 600 !important;
-      transition: all 0.2s ease;
-    }
-
-    .nav-cta:hover {
-      background: var(--primary) !important;
-      color: #fff !important;
-      transform: translateY(-1px);
-    }
-
-    /* Hero Section */
-    .hero {
-      padding: 72px 0 54px;
-      text-align: center;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 16px;
-      border-radius: 9999px;
-      background: rgba(16, 185, 129, 0.1);
-      border: 1px solid rgba(16, 185, 129, 0.28);
-      color: var(--primary);
-      font-size: 12.5px;
-      font-weight: 600;
-      margin-bottom: 24px;
-    }
-
-    .badge-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--primary);
-      animation: pulse 2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.5; transform: scale(0.85); }
-    }
-
-    h1 {
-      font-size: clamp(34px, 5.2vw, 56px);
-      font-weight: 900;
-      line-height: 1.15;
-      letter-spacing: -1.2px;
-      margin-bottom: 20px;
-      color: #ffffff;
-    }
-
-    h1 span.gradient-text {
-      background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #6366f1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-subtitle {
-      max-width: 660px;
-      margin: 0 auto 36px;
-      font-size: clamp(16px, 2.2vw, 18.5px);
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 48px;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 13px 26px;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.25s ease;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.45);
-      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
-    }
-
-    .btn-secondary {
-      background: var(--card-bg);
-      color: var(--text);
-      border: 1px solid var(--card-border);
-    }
-
-    .btn-secondary:hover {
-      background: #1e293b;
-      border-color: #475569;
-      transform: translateY(-2px);
-    }
-
-    /* Product Showcase Card */
-    .app-preview-card {
-      background: linear-gradient(180deg, #162032 0%, #0f172a 100%);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px 32px;
-      margin: 20px auto 72px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 36px;
-      align-items: center;
-      text-align: left;
-    }
-
-    .preview-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 8px;
-      background: rgba(99, 102, 241, 0.15);
-      color: #a5b4fc;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
-
-    .preview-info h2 {
-      font-size: 28px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 12px;
-      letter-spacing: -0.5px;
-    }
-
-    .preview-info p {
-      color: var(--text-muted);
-      font-size: 15px;
-      margin-bottom: 20px;
-      line-height: 1.6;
-    }
-
-    .feature-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .feature-bullets li {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 14px;
-      color: #e2e8f0;
-    }
-
-    .feature-bullets svg {
-      color: var(--primary);
-      flex-shrink: 0;
-    }
-
-    .preview-visual {
-      background: #090d16;
-      border: 1px solid #1e293b;
-      border-radius: 18px;
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-      box-shadow: inset 0 2px 10px rgba(0,0,0,0.4);
-    }
-
-    .stat-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 12px;
-      border-bottom: 1px solid #1e293b;
-    }
-
-    .stat-label {
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-
-    .stat-value {
-      font-size: 16px;
-      font-weight: 700;
-      color: #10b981;
-    }
-
-    .stat-box {
-      background: #111a2a;
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .stat-box-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: rgba(16, 185, 129, 0.15);
-      color: #10b981;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Pillars Grid */
-    .section-title-wrap {
-      text-align: center;
-      margin-bottom: 44px;
-    }
-
-    .section-title-wrap h2 {
-      font-size: 30px;
-      font-weight: 800;
-      letter-spacing: -0.6px;
-      color: #fff;
-      margin-bottom: 10px;
-    }
-
-    .section-title-wrap p {
-      color: var(--text-muted);
-      font-size: 15px;
-      max-width: 580px;
-      margin: 0 auto;
-    }
-
-    .pillars-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 20px;
-      margin-bottom: 72px;
-    }
-
-    .pillar-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      transition: all 0.25s ease;
-    }
-
-    .pillar-card:hover {
-      border-color: var(--card-hover-border);
-      transform: translateY(-3px);
-    }
-
-    .pillar-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-    }
-
-    .icon-emerald {
-      background: rgba(16, 185, 129, 0.12);
-      color: #10b981;
-      border: 1px solid rgba(16, 185, 129, 0.25);
-    }
-
-    .icon-indigo {
-      background: rgba(99, 102, 241, 0.12);
-      color: #818cf8;
-      border: 1px solid rgba(99, 102, 241, 0.25);
-    }
-
-    .icon-amber {
-      background: rgba(245, 158, 11, 0.12);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.25);
-    }
-
-    .icon-rose {
-      background: rgba(244, 63, 94, 0.12);
-      color: #fb7185;
-      border: 1px solid rgba(244, 63, 94, 0.25);
-    }
-
-    .pillar-card h3 {
-      font-size: 17px;
-      font-weight: 700;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-
-    .pillar-card p {
-      font-size: 13.5px;
-      color: var(--text-muted);
-      line-height: 1.55;
-    }
-
-    /* Legal Showcase Section */
-    .legal-hub {
-      background: linear-gradient(180deg, rgba(30, 41, 59, 0.3) 0%, rgba(15, 23, 42, 0.6) 100%);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 44px 32px;
-      margin-bottom: 72px;
-    }
-
-    .legal-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 24px;
-      margin-top: 32px;
-    }
-
-    .legal-card {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: all 0.25s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .legal-card:hover {
-      border-color: #38bdf8;
-      transform: translateY(-3px);
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    .legal-header {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .legal-card h3 {
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .legal-card p {
-      color: var(--text-muted);
-      font-size: 14px;
-      margin-bottom: 24px;
-      line-height: 1.6;
-    }
-
-    .legal-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      color: #38bdf8;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 14px;
-      transition: gap 0.2s ease;
-    }
-
-    .legal-link-btn:hover {
-      gap: 12px;
-      color: #7dd3fc;
-    }
-
-    /* About KerbeApps */
-    .about-section {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 36px 32px;
-      margin-bottom: 72px;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      gap: 32px;
-      align-items: center;
-    }
-
-    .about-info h2 {
-      font-size: 26px;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 12px;
-      letter-spacing: -0.4px;
-    }
-
-    .about-info p {
-      color: var(--text-muted);
-      font-size: 14.5px;
-      margin-bottom: 16px;
-      line-height: 1.6;
-    }
-
-    .meta-box {
-      background: #090d16;
-      border: 1px solid #1e293b;
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .meta-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 13.5px;
-      color: #cbd5e1;
-    }
-
-    .meta-item a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    .meta-item a:hover {
-      text-decoration: underline;
-    }
-
-    /* Footer */
-    footer {
-      margin-top: auto;
-      border-top: 1px solid var(--border);
-      padding: 36px 0;
-      background: #060910;
-      color: var(--text-subtle);
-      font-size: 13.5px;
-    }
-
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 20px;
-    }
-
-    .footer-nav {
-      display: flex;
-      gap: 20px;
-      list-style: none;
-    }
-
-    .footer-nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-
-    .footer-nav a:hover {
-      color: #fff;
-    }
-
-    /* Responsive adjustments */
-    @media (max-width: 768px) {
-      .app-preview-card {
-        grid-template-columns: 1fr;
-      }
-      .about-section {
-        grid-template-columns: 1fr;
-      }
-      .nav-links {
-        display: none;
-      }
-      .footer-inner {
-        flex-direction: column;
-        text-align: center;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="glow-bg"></div>
 
-  <!-- Navigation -->
-  <nav>
-    <div class="container nav-inner">
-      <a href="index.html" class="brand">
-        <div class="brand-icon">K</div>
-        <div class="brand-text">
-          <span class="brand-name">KerbeApps</span>
-          <span class="brand-tag">Software Studio</span>
-        </div>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Finny — KerbeApps">
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        </span>
+        <span class="brand-meta">
+          <span class="brand-title">Finny</span>
+          <span class="brand-subtitle" data-es="por KerbeApps" data-en="by KerbeApps">por KerbeApps</span>
+        </span>
       </a>
 
-      <ul class="nav-links">
-        <li><a href="#finny">Finny</a></li>
-        <li><a href="#caracteristicas">Características</a></li>
-        <li><a href="privacy-policy.html">Privacidad</a></li>
-        <li><a href="terms-of-service.html">Términos</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
-
-      <a href="privacy-policy.html" class="nav-cta">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        Legal & Privacidad
-      </a>
-    </div>
-  </nav>
-
-  <main class="container">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="badge">
-        <span class="badge-dot"></span>
-        Desarrollo Móvil Independiente • Finanzas & Productividad
-      </div>
-
-      <h1>
-        Herramientas que respetan tu tiempo<br>
-        y tu <span class="gradient-text">privacidad total</span>.
-      </h1>
-
-      <p class="hero-subtitle">
-        En <strong>KerbeApps</strong> diseñamos aplicaciones móviles ágiles, elegantes y centradas en el usuario. Sin seguimiento invasivo de datos ni servidores externos recopilando tu información personal.
-      </p>
-
-      <div class="hero-actions">
-        <a href="#finny" class="btn btn-primary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8A1.8 1.8 0 0 0 3 3.2v17.6c0 .6.2 1.1.6 1.4l.1.1 9.9-9.9v-.3L3.7 1.7l-.1.1zM17.4 15.6l-3.8-3.8 3.8-3.8 4.3 2.5c1.2.7 1.2 1.9 0 2.6l-4.3 2.5zM13.6 11.8l-10-10 12.1 6.9-2.1 3.1zm0 .4 2.1 3.1L3.6 22.2l10-10.4z"/></svg>
-          Conoce Finny
-        </a>
-        <a href="privacy-policy.html" class="btn btn-secondary">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          Centro Legal y Privacidad
-        </a>
-      </div>
-    </section>
-
-    <!-- Product Showcase: Finny -->
-    <section id="finny" class="app-preview-card">
-      <div class="preview-info">
-        <span class="preview-badge">Producto Destacado</span>
-        <h2>Finny: Gastos y Finanzas Personales</h2>
-        <p>
-          Tu gestor financiero inteligente para Android. Diseñado para que registrar tus ingresos, compras, deudas y presupuestos tome apenas segundos, manteniendo cada registro seguro en tu propio teléfono.
-        </p>
-
-        <ul class="feature-bullets">
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <strong>100% Sin Cuenta Obligatoria:</strong> Abre la app y úsala al instante.
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <strong>Control de Gastos Hormiga:</strong> Identifica pequeños consumos diarios.
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <strong>Metas de Ahorro con Progreso:</strong> Visualiza el crecimiento de tus fondos.
-          </li>
-          <li>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            <strong>Cifrado y Respaldo Opcional:</strong> Copias seguras cifradas con AES-256 en Google Drive personal.
-          </li>
+      <nav aria-label="Navegación principal">
+        <ul class="desktop-nav">
+          <li><a href="index.html" class="active" data-es="Inicio" data-en="Home">Inicio</a></li>
+          <li><a href="#producto" data-es="Características" data-en="Features">Características</a></li>
+          <li><a href="privacy-policy.html" data-es="Privacidad" data-en="Privacy">Privacidad</a></li>
+          <li><a href="terms-of-service.html" data-es="Términos" data-en="Terms">Términos</a></li>
+          <li><a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
         </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-set-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="https://play.google.com/store/apps/details?id=com.kerbeapps.finny" target="_blank" rel="noopener noreferrer" class="btn-header-play">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8A1.8 1.8 0 0 0 3 3.2v17.6c0 .6.2 1.1.6 1.4l.1.1 9.9-9.9v-.3L3.7 1.7l-.1.1zM17.4 15.6l-3.8-3.8 3.8-3.8 4.3 2.5c1.2.7 1.2 1.9 0 2.6l-4.3 2.5zM13.6 11.8l-10-10 12.1 6.9-2.1 3.1zm0 .4 2.1 3.1L3.6 22.2l10-10.4z"/></svg>
+          Google Play
+        </a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobileNav">
+      <div class="mobile-lang-row">
+        <span data-es="Idioma" data-en="Language">Idioma</span>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-set-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
       </div>
 
-      <div class="preview-visual">
-        <div class="stat-row">
-          <span class="stat-label">Estado de la Aplicación</span>
-          <span class="stat-value">● Lista para Google Play</span>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" class="active" data-es="Inicio" data-en="Home">Inicio</a></li>
+        <li><a href="#producto" data-es="Características" data-en="Features">Características</a></li>
+        <li><a href="privacy-policy.html" data-es="Política de Privacidad" data-en="Privacy Policy">Política de Privacidad</a></li>
+        <li><a href="terms-of-service.html" data-es="Términos y Condiciones" data-en="Terms of Service">Términos y Condiciones</a></li>
+        <li><a href="#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
+      </ul>
+      <a href="https://play.google.com/store/apps/details?id=com.kerbeapps.finny" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;" data-es="Descargar en Google Play" data-en="Download on Google Play">
+        Descargar en Google Play
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="kicker">
+            <span class="kicker-dot"></span>
+            <span data-es="KerbeApps • Finanzas Personales para Android" data-en="KerbeApps • Personal Finance for Android">KerbeApps • Finanzas Personales para Android</span>
+          </span>
+
+          <h1 data-html-es="Control financiero claro,<br><span>privado</span> y sin fricción." data-html-en="Clear, <span>private</span> and<br>effortless finance tracking.">
+            Control financiero claro,<br><span>privado</span> y sin fricción.
+          </h1>
+
+          <p class="hero-lead" data-html-es="<strong>Finny</strong> organiza tus cuentas, gastos diarios, presupuestos, deudas y metas directamente en tu dispositivo. Sin registros obligatorios ni servidores externos recopilando tus datos financieros." data-html-en="<strong>Finny</strong> organizes your accounts, daily expenses, budgets, debts, and savings goals directly on your device. No mandatory accounts and no external servers collecting your financial records.">
+            <strong>Finny</strong> organiza tus cuentas, gastos diarios, presupuestos, deudas y metas directamente en tu dispositivo. Sin registros obligatorios ni servidores externos recopilando tus datos financieros.
+          </p>
+
+          <div class="hero-actions">
+            <a href="https://play.google.com/store/apps/details?id=com.kerbeapps.finny" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8A1.8 1.8 0 0 0 3 3.2v17.6c0 .6.2 1.1.6 1.4l.1.1 9.9-9.9v-.3L3.7 1.7l-.1.1zM17.4 15.6l-3.8-3.8 3.8-3.8 4.3 2.5c1.2.7 1.2 1.9 0 2.6l-4.3 2.5zM13.6 11.8l-10-10 12.1 6.9-2.1 3.1zm0 .4 2.1 3.1L3.6 22.2l10-10.4z"/></svg>
+              <span data-es="Ver en Google Play" data-en="View on Google Play">Ver en Google Play</span>
+            </a>
+            <a href="privacy-policy.html" class="btn btn-secondary" data-es="Política de Privacidad" data-en="Privacy Policy">
+              Política de Privacidad
+            </a>
+          </div>
+
+          <div class="hero-facts">
+            <span class="hero-fact">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-es="100% Offline-First" data-en="100% Offline-First">100% Offline-First</span>
+            </span>
+            <span class="hero-fact">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-es="Cifrado AES-256-GCM" data-en="AES-256-GCM Encryption">Cifrado AES-256-GCM</span>
+            </span>
+            <span class="hero-fact">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+              <span data-es="Español e Inglés" data-en="Spanish & English">Español e Inglés</span>
+            </span>
+          </div>
         </div>
-        <div class="stat-box">
-          <div class="stat-box-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+
+        <div class="snapshot-card" aria-label="Finny overview">
+          <div class="snapshot-header">
+            <span class="snapshot-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              <span data-es="Panel Financiero" data-en="Financial Overview">Panel Financiero</span>
+            </span>
+            <span class="status-pill" data-es="Disponible en Android" data-en="Available on Android">Disponible en Android</span>
           </div>
-          <div>
-            <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Balance del Mes</div>
-            <div style="font-size: 18px; font-weight: 800; color: #fff;">$4,850.00 <span style="font-size: 12px; color: #10b981;">(+18.4%)</span></div>
+
+          <div class="snapshot-balance">
+            <div class="snapshot-label" data-es="Saldo Total Consolidado" data-en="Consolidated Net Balance">Saldo Total Consolidado</div>
+            <div class="snapshot-amount">$ 4,850.00</div>
+            <div class="snapshot-sub" data-es="Dinero libre real calculado al instante" data-en="Real free cash calculated instantly">Dinero libre real calculado al instante</div>
           </div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-box-icon" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+
+          <div class="snapshot-accounts">
+            <div class="mini-account">
+              <div class="mini-account-name" data-es="Efectivo" data-en="Cash">Efectivo</div>
+              <div class="mini-account-val">$ 1,120.00</div>
+              <div class="mini-account-tag" data-es="Efectivo" data-en="Cash">Efectivo</div>
+            </div>
+            <div class="mini-account blue">
+              <div class="mini-account-name" data-es="Banco Principal" data-en="Main Bank">Banco Principal</div>
+              <div class="mini-account-val">$ 3,730.00</div>
+              <div class="mini-account-tag" data-es="Débito" data-en="Debit">Débito</div>
+            </div>
           </div>
-          <div>
-            <div style="font-size: 11px; color: var(--text-muted); text-transform: uppercase;">Metas Activas</div>
-            <div style="font-size: 14px; font-weight: 600; color: #e2e8f0;">Fondo de Emergencia: <strong>65%</strong></div>
+
+          <div class="snapshot-footer">
+            <span data-es="Respaldo cifrado en tu Google Drive" data-en="Encrypted backup on your Google Drive">Respaldo cifrado en tu Google Drive</span>
+            <strong style="color: var(--text);" data-es="Privado" data-en="Private">Privado</strong>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Pillars / Values -->
-    <div id="caracteristicas" class="section-title-wrap">
-      <h2>Pilares de Nuestro Software</h2>
-      <p>Construimos herramientas digitales con estándares de ingeniería claros y honestos.</p>
-    </div>
-
-    <div class="pillars-grid">
-      <div class="pillar-card">
-        <div class="pillar-icon icon-emerald">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+    <section id="producto" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-es="Diseñada para el uso diario real" data-en="Built for real everyday use">Diseñada para el uso diario real</h2>
+          <p data-es="Herramientas prácticas de administración personal construidas bajo estándares claros de rendimiento y privacidad." data-en="Practical personal finance tools built on clear engineering standards for speed and privacy.">Herramientas prácticas de administración personal construidas bajo estándares claros de rendimiento y privacidad.</p>
         </div>
-        <h3>Privacidad Local Primero</h3>
-        <p>Tus transacciones y notas financieras se procesan y guardan exclusivamente en la memoria local de tu dispositivo.</p>
-      </div>
 
-      <div class="pillar-card">
-        <div class="pillar-icon icon-indigo">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-        </div>
-        <h3>Rendimiento y Ligereza</h3>
-        <p>Sin procesos en segundo plano innecesarios ni consumo abusivo de batería. Carga instantánea en cualquier teléfono Android.</p>
-      </div>
-
-      <div class="pillar-card">
-        <div class="pillar-icon icon-amber">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <h3>Cero Venta de Datos</h3>
-        <p>No comercializamos ni perfilamos datos financieros para anunciantes. La publicidad de AdMob opera de forma totalmente aislada.</p>
-      </div>
-
-      <div class="pillar-card">
-        <div class="pillar-icon icon-rose">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
-        </div>
-        <h3>Claridad Comercial</h3>
-        <p>Precios transparentes en Google Play para compras Pro, sin letras pequeñas ni cargos ocultos de suscripción.</p>
-      </div>
-    </div>
-
-    <!-- Legal & Compliance Showcase -->
-    <section class="legal-hub">
-      <div class="section-title-wrap" style="margin-bottom: 24px;">
-        <span class="badge" style="background: rgba(56, 189, 248, 0.12); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3);">Transparencia y Normativa</span>
-        <h2>Marco Legal y Políticas de Uso</h2>
-        <p>Documentación oficial de cumplimiento para usuarios, Google Play Store y autoridades de protección de datos.</p>
-      </div>
-
-      <div class="legal-grid">
-        <div class="legal-card">
-          <div>
-            <div class="legal-header">
-              <div class="pillar-icon icon-emerald" style="margin-bottom: 0;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              </div>
-              <h3>Política de Privacidad</h3>
+        <div class="feature-grid">
+          <article class="card-sober">
+            <div class="icon-frame">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
             </div>
-            <p>
-              Detalle exhaustivo sobre el almacenamiento local, aislamiento de anuncios de Google AdMob, procesamiento seguro de pagos con Google Play Billing y tus derechos conforme a la legislación vigente.
-            </p>
-          </div>
-          <a href="privacy-policy.html" class="legal-link-btn">
-            Consultar Política de Privacidad
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
-        </div>
+            <h3 data-es="Almacenamiento Local Primero" data-en="Local-First Storage">Almacenamiento Local Primero</h3>
+            <p data-es="Tus cuentas, movimientos y presupuestos permanecen en la memoria de tu teléfono. No creamos perfiles ni almacenamos tus saldos en servidores propios." data-en="Your accounts, transactions, and budgets stay on your device. We never create profiles or store your balances on proprietary servers.">Tus cuentas, movimientos y presupuestos permanecen en la memoria de tu teléfono. No creamos perfiles ni almacenamos tus saldos en servidores propios.</p>
+          </article>
 
-        <div class="legal-card">
-          <div>
-            <div class="legal-header">
-              <div class="pillar-icon icon-indigo" style="margin-bottom: 0;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
-              </div>
-              <h3>Términos del Servicio</h3>
+          <article class="card-sober">
+            <div class="icon-frame">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
             </div>
-            <p>
-              Condiciones de uso de la aplicación, deslinde de responsabilidad financiera, términos de la suscripción anual y pase de por vida de Finny Pro, y directrices de propiedad intelectual.
-            </p>
-          </div>
-          <a href="terms-of-service.html" class="legal-link-btn">
-            Consultar Términos del Servicio
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-          </a>
+            <h3 data-es="Copias Cifradas en Google Drive" data-en="Encrypted Google Drive Backups">Copias Cifradas en Google Drive</h3>
+            <p data-html-es="Respaldo manual o programado cifrado con AES-256-GCM en la carpeta privada oculta (<code>appDataFolder</code>) de tu propia cuenta de Google." data-html-en="Optional manual or scheduled backups encrypted with AES-256-GCM inside the hidden private app folder (<code>appDataFolder</code>) of your Google account.">Respaldo manual o programado cifrado con AES-256-GCM en la carpeta privada oculta (<code>appDataFolder</code>) de tu propia cuenta de Google.</p>
+          </article>
+
+          <article class="card-sober">
+            <div class="icon-frame">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <h3 data-es="Multidivisa y Bilingüe" data-en="Multi-Currency & Bilingual">Multidivisa y Bilingüe</h3>
+            <p data-es="Disponible en español e inglés, con soporte para múltiples divisas internacionales y conversión referencial con tasas oficiales del BCV para bolívares (VES)." data-en="Fully available in Spanish and English, supporting international currencies plus optional official BCV rate conversion for Venezuelan Bolívares (VES).">Disponible en español e inglés, con soporte para múltiples divisas internacionales y conversión referencial con tasas oficiales del BCV para bolívares (VES).</p>
+          </article>
+
+          <article class="card-sober">
+            <div class="icon-frame">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+            </div>
+            <h3 data-es="Cuentas, Deudas y Suscripciones" data-en="Accounts, Debts & Subscriptions">Cuentas, Deudas y Suscripciones</h3>
+            <p data-es="Organiza efectivo, débito, crédito y ahorros con tarjetas identificables por color, pagos recurrentes personalizables y seguimiento de metas." data-en="Organize cash, debit, credit, and savings with color-coded account cards, customizable recurring schedules, and savings goal tracking.">Organiza efectivo, débito, crédito y ahorros con tarjetas identificables por color, pagos recurrentes personalizables y seguimiento de metas.</p>
+          </article>
+
+          <article class="card-sober">
+            <div class="icon-frame">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h3 data-es="Acceso Protegido en el Dispositivo" data-en="On-Device Access Protection">Acceso Protegido en el Dispositivo</h3>
+            <p data-es="Bloqueo opcional con código PIN, autenticación biométrica nativa de Android y modo privacidad en un toque para ocultar saldos en pantalla." data-en="Optional 4-digit PIN lock, native Android biometric authentication, and one-tap privacy mode to hide balances on screen.">Bloqueo opcional con código PIN, autenticación biométrica nativa de Android y modo privacidad en un toque para ocultar saldos en pantalla.</p>
+          </article>
+
+          <article class="card-sober">
+            <div class="icon-frame">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h3 data-es="Exportación y Portabilidad" data-en="Export & Data Portability">Exportación y Portabilidad</h3>
+            <p data-es="Tus registros te pertenecen. Exporta respaldos seguros en JSON o reportes estructurados en CSV cuando lo necesites." data-en="Your records belong to you. Export encrypted JSON backups or structured CSV reports whenever you need them.">Tus registros te pertenecen. Exporta respaldos seguros en JSON o reportes estructurados en CSV cuando lo necesites.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- About KerbeApps -->
-    <section id="contacto" class="about-section">
-      <div class="about-info">
-        <h2>Acerca de KerbeApps</h2>
-        <p>
-          <strong>KerbeApps</strong> es un estudio independiente de desarrollo de aplicaciones móviles con sede en Ecuador. Nuestro objetivo es ofrecer utilidades que resuelvan necesidades cotidianas con interfaces limpias, modernas y un respeto incondicional por la soberanía de los datos de cada persona.
-        </p>
-        <p>
-          ¿Tienes sugerencias, preguntas técnicas o necesitas soporte sobre alguna de nuestras aplicaciones? Escríbenos directamente.
-        </p>
-      </div>
+    <section id="legal" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-es="Centro Legal y Transparencia" data-en="Legal & Transparency Center">Centro Legal y Transparencia</h2>
+          <p data-es="Documentación oficial vigente para usuarios de Finny, Google Play Store y autoridades de protección de datos." data-en="Official documentation for Finny users, Google Play Store compliance, and data protection authorities.">Documentación oficial vigente para usuarios de Finny, Google Play Store y autoridades de protección de datos.</p>
+        </div>
 
-      <div class="meta-box">
-        <div class="meta-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <span>Soporte: <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a></span>
+        <div class="legal-cards-grid">
+          <article class="legal-hub-card">
+            <div>
+              <div class="icon-frame">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </div>
+              <h3 data-es="Política de Privacidad" data-en="Privacy Policy">Política de Privacidad</h3>
+              <p data-html-es="Detalle completo sobre almacenamiento local, permisos de Android, alcance restringido de Google Drive (<code>drive.appdata</code>), aislamiento de publicidad de AdMob y tus derechos bajo la LOPDP de Ecuador." data-html-en="Complete details on local storage, Android permissions, limited-use Google Drive scope (<code>drive.appdata</code>), AdMob ad isolation, and your data rights under Ecuador's LOPDP.">Detalle completo sobre almacenamiento local, permisos de Android, alcance restringido de Google Drive (<code>drive.appdata</code>), aislamiento de publicidad de AdMob y tus derechos bajo la LOPDP de Ecuador.</p>
+              <div class="legal-hub-meta" data-es="Actualizada el 11 de diciembre de 2026 • 12 secciones" data-en="Updated December 11, 2026 • 12 sections">Actualizada el 11 de diciembre de 2026 • 12 secciones</div>
+            </div>
+            <a href="privacy-policy.html" class="text-link">
+              <span data-es="Leer Política de Privacidad" data-en="Read Privacy Policy">Leer Política de Privacidad</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </article>
+
+          <article class="legal-hub-card">
+            <div>
+              <div class="icon-frame">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+              </div>
+              <h3 data-es="Términos y Condiciones de Uso" data-en="Terms of Service">Términos y Condiciones de Uso</h3>
+              <p data-es="Condiciones de uso de Finny, deslinde expreso de responsabilidad financiera, carácter referencial de tasas cambiarias, condiciones de Finny Pro (anual y vitalicio) y propiedad intelectual." data-en="Conditions of use for Finny, express financial disclaimer, referential nature of exchange rates, Finny Pro terms (Annual & Lifetime), and intellectual property.">Condiciones de uso de Finny, deslinde expreso de responsabilidad financiera, carácter referencial de tasas cambiarias, condiciones de Finny Pro (anual y vitalicio) y propiedad intelectual.</p>
+              <div class="legal-hub-meta" data-es="Actualizados el 11 de diciembre de 2026 • 13 secciones" data-en="Updated December 11, 2026 • 13 sections">Actualizados el 11 de diciembre de 2026 • 13 secciones</div>
+            </div>
+            <a href="terms-of-service.html" class="text-link">
+              <span data-es="Leer Términos y Condiciones" data-en="Read Terms of Service">Leer Términos y Condiciones</span>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </article>
         </div>
-        <div class="meta-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-          <span>Marca: KerbeApps</span>
-        </div>
-        <div class="meta-item">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M12 21.7C17.3 17 20 13 20 10a8 8 0 1 0-16 0c0 3 2.7 7 8 11.7z"/></svg>
-          <span>Ubicación: Ecuador</span>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="studio-box">
+          <div>
+            <h2 data-es="Acerca de KerbeApps" data-en="About KerbeApps">Acerca de KerbeApps</h2>
+            <p data-html-es="<strong>KerbeApps</strong> es un estudio independiente de desarrollo móvil con sede en Ecuador. Construimos utilidades sobrias, rápidas y respetuosas de la soberanía digital de cada usuario." data-html-en="<strong>KerbeApps</strong> is an independent mobile software studio based in Ecuador. We build clean, fast utilities that respect every user's digital sovereignty."><strong>KerbeApps</strong> es un estudio independiente de desarrollo móvil con sede en Ecuador. Construimos utilidades sobrias, rápidas y respetuosas de la soberanía digital de cada usuario.</p>
+            <p data-es="Si necesitas soporte técnico, deseas reportar un incidente o realizar una consulta sobre protección de datos, contáctanos directamente por correo electrónico." data-en="If you need technical support, want to report an issue, or have a data protection inquiry, please contact us directly by email.">Si necesitas soporte técnico, deseas reportar un incidente o realizar una consulta sobre protección de datos, contáctanos directamente por correo electrónico.</p>
+          </div>
+
+          <div class="contact-panel">
+            <div class="contact-row">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              <span><a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a></span>
+            </div>
+            <div class="contact-row">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span data-es="República del Ecuador" data-en="Republic of Ecuador">República del Ecuador</span>
+            </div>
+            <div class="contact-row">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+              <span data-html-es="Paquete Android: <code>com.kerbeapps.finny</code>" data-html-en="Android Package: <code>com.kerbeapps.finny</code>">Paquete Android: <code>com.kerbeapps.finny</code></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
-  <footer>
+  <footer class="site-footer">
     <div class="container footer-inner">
-      <div>
-        <p><strong>KerbeApps</strong> © 2026 • Todos los derechos reservados.</p>
-        <p style="font-size: 12px; margin-top: 4px; color: var(--text-subtle);">Desarrollo independiente de software móvil y utilidades.</p>
+      <div class="footer-copy">
+        <span data-html-es="<strong>KerbeApps</strong> © 2026 • Todos los derechos reservados." data-html-en="<strong>KerbeApps</strong> © 2026 • All rights reserved."><strong>KerbeApps</strong> © 2026 • Todos los derechos reservados.</span>
+        <small data-es="Finny: Finanzas Personales • Desarrollo independiente de software móvil." data-en="Finny: Personal Finance • Independent mobile software studio.">Finny: Finanzas Personales • Desarrollo independiente de software móvil.</small>
       </div>
-
-      <ul class="footer-nav">
-        <li><a href="#finny">Finny</a></li>
-        <li><a href="privacy-policy.html">Privacidad</a></li>
-        <li><a href="terms-of-service.html">Términos</a></li>
-        <li><a href="mailto:soporte.kerbeapps@gmail.com">Contacto</a></li>
+      <ul class="footer-links">
+        <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+        <li><a href="privacy-policy.html" data-es="Política de Privacidad" data-en="Privacy Policy">Política de Privacidad</a></li>
+        <li><a href="terms-of-service.html" data-es="Términos y Condiciones" data-en="Terms of Service">Términos y Condiciones</a></li>
+        <li><a href="mailto:soporte.kerbeapps@gmail.com" data-es="Contacto" data-en="Contact">Contacto</a></li>
       </ul>
     </div>
   </footer>
+
+  <script src="site.js"></script>
 </body>
 </html>

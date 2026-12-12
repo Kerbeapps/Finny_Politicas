@@ -3,314 +3,439 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Términos y Condiciones - Finny</title>
-  <style>
-    :root {
-      --primary: #6366f1;
-      --primary-dark: #4f46e5;
-      --bg: #0f172a;
-      --card-bg: #1e293b;
-      --card-inner: #0f172a;
-      --text: #f8fafc;
-      --text-muted: #94a3b8;
-      --border: #334155;
-      --highlight-bg: rgba(99, 102, 241, 0.08);
-      --highlight-border: rgba(99, 102, 241, 0.25);
-    }
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-      padding: 32px 16px;
-    }
-    .container {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-    header {
-      text-align: center;
-      padding: 24px 0 28px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 28px;
-    }
-    .tag {
-      display: inline-block;
-      background: rgba(99, 102, 241, 0.15);
-      color: #818cf8;
-      border: 1px solid rgba(99, 102, 241, 0.35);
-      padding: 4px 14px;
-      border-radius: 9999px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      letter-spacing: 0.5px;
-    }
-    h1 {
-      font-size: 28px;
-      font-weight: 900;
-      margin-bottom: 8px;
-      color: #fff;
-      letter-spacing: -0.5px;
-    }
-    .meta {
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-    .highlight-card {
-      background: var(--highlight-bg);
-      border: 1px solid var(--highlight-border);
-      border-radius: 16px;
-      padding: 20px;
-      margin-bottom: 28px;
-      font-size: 14px;
-      color: #e2e8f0;
-    }
-    section {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      margin-bottom: 22px;
-    }
-    h2 {
-      font-size: 18px;
-      color: #fff;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      letter-spacing: -0.2px;
-    }
-    h2::before {
-      content: '';
-      display: inline-block;
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--primary);
-      flex-shrink: 0;
-    }
-    h3 {
-      font-size: 14.5px;
-      color: #e2e8f0;
-      margin: 16px 0 8px;
-      font-weight: 700;
-    }
-    p {
-      color: var(--text-muted);
-      font-size: 13.5px;
-      margin-bottom: 12px;
-      text-align: justify;
-    }
-    p:last-child {
-      margin-bottom: 0;
-    }
-    ul, ol {
-      margin: 8px 0 14px 22px;
-      color: var(--text-muted);
-      font-size: 13.5px;
-    }
-    li {
-      margin-bottom: 6px;
-    }
-    strong {
-      color: #f1f5f9;
-      font-weight: 600;
-    }
-    a {
-      color: #818cf8;
-      text-decoration: underline;
-      text-underline-offset: 2px;
-    }
-    a:hover {
-      color: #a5b4fc;
-    }
-    footer {
-      text-align: center;
-      padding: 28px 0 16px;
-      color: var(--text-muted);
-      font-size: 12px;
-      border-top: 1px solid var(--border);
-      margin-top: 36px;
-    }
-    @media (max-width: 640px) {
-      body {
-        padding: 20px 12px;
-      }
-      section {
-        padding: 18px 16px;
-      }
-      h1 {
-        font-size: 24px;
-      }
-      h2 {
-        font-size: 16px;
-      }
-    }
-  </style>
+  <title data-es="Términos y Condiciones — Finny por KerbeApps" data-en="Terms of Service — Finny by KerbeApps">Términos y Condiciones — Finny por KerbeApps</title>
+  <meta name="description" content="Official Terms of Service for Finny (KerbeApps). Financial disclaimer, Finny Pro Annual & Lifetime plans, local backup responsibilities, and intellectual property.">
+  <meta name="theme-color" content="#090d16">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div class="container">
-    <header>
-      <span class="tag">Condiciones de Uso</span>
-      <h1>Términos y Condiciones de Uso de Finny</h1>
-      <p class="meta">Última actualización: 25 de noviembre de 2026 • Desarrollador: KerbeApps • Jurisdicción: República del Ecuador</p>
-    </header>
 
-    <div class="highlight-card">
-      ⚖️ <strong>Aceptación Fundamental:</strong> Al descargar, instalar o utilizar la aplicación móvil <strong>Finny</strong>, desarrollada por KerbeApps, aceptas quedar plenamente vinculado por los presentes Términos y Condiciones. Finny es exclusivamente una herramienta informática de registro, simulación y control de finanzas personales. <strong>Finny no es un banco, intermediario financiero ni asesor de inversiones.</strong>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Finny — KerbeApps">
+        <span class="brand-mark">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        </span>
+        <span class="brand-meta">
+          <span class="brand-title">Finny</span>
+          <span class="brand-subtitle" data-es="por KerbeApps" data-en="by KerbeApps">por KerbeApps</span>
+        </span>
+      </a>
+
+      <nav aria-label="Navegación principal">
+        <ul class="desktop-nav">
+          <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+          <li><a href="index.html#producto" data-es="Características" data-en="Features">Características</a></li>
+          <li><a href="privacy-policy.html" data-es="Privacidad" data-en="Privacy">Privacidad</a></li>
+          <li><a href="terms-of-service.html" class="active" data-es="Términos" data-en="Terms">Términos</a></li>
+          <li><a href="index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-set-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="https://play.google.com/store/apps/details?id=com.kerbeapps.finny" target="_blank" rel="noopener noreferrer" class="btn-header-play">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8A1.8 1.8 0 0 0 3 3.2v17.6c0 .6.2 1.1.6 1.4l.1.1 9.9-9.9v-.3L3.7 1.7l-.1.1zM17.4 15.6l-3.8-3.8 3.8-3.8 4.3 2.5c1.2.7 1.2 1.9 0 2.6l-4.3 2.5zM13.6 11.8l-10-10 12.1 6.9-2.1 3.1zm0 .4 2.1 3.1L3.6 22.2l10-10.4z"/></svg>
+          Google Play
+        </a>
+
+        <button type="button" class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
+      </div>
     </div>
 
-    <!-- 1. ACEPTACIÓN -->
-    <section>
-      <h2>1. Aceptación de los Términos y Capacidad Legal</h2>
-      <p>Estos Términos y Condiciones rigen el acceso y uso de la aplicación móvil Finny («la Aplicación») en dispositivos compatibles. Al hacer uso de la aplicación, declaras contar con la mayoría de edad y capacidad legal requerida en tu país de residencia para obligarte bajo este acuerdo, o en su defecto, contar con el consentimiento y supervisión de tus padres o representantes legales.</p>
-      <p>Si no estás de acuerdo con la totalidad o parte de estos términos, te solicitamos desinstalar y no utilizar la aplicación.</p>
-    </section>
+    <div class="mobile-nav" id="mobileNav">
+      <div class="mobile-lang-row">
+        <span data-es="Idioma" data-en="Language">Idioma</span>
+        <div class="lang-switch" role="group" aria-label="Idioma / Language">
+          <button type="button" class="lang-btn active" data-set-lang="es" aria-pressed="true">ES</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
 
-    <!-- 2. NATURALEZA Y DESLINDE -->
-    <section>
-      <h2>2. Naturaleza del Servicio y Deslinde de Responsabilidad Financiera</h2>
-      <p>Finny proporciona herramientas digitales para el registro manual de transacciones, categorización de ingresos y gastos, proyección de presupuestos, control de suscripciones y cálculo simulado de cuotas.</p>
-      <p><strong>DESLINDE EXPRESO DE RESPONSABILIDAD FINANCIERA:</strong></p>
-      <ul>
-        <li><strong>No somos una entidad bancaria ni financiera:</strong> Finny no capta depósitos del público, no custodia fondos, no otorga préstamos con dinero propio ni realiza transferencias reales entre instituciones financieras.</li>
-        <li><strong>No constituye asesoría profesional:</strong> La información, gráficos, alertas y cálculos ofrecidos por Finny son de naturaleza puramente informativa y de cálculo numérico automático. No constituyen asesoramiento contable, fiscal, bursátil ni financiero personalizado.</li>
-        <li><strong>Decisiones del usuario:</strong> El usuario asume de forma única y exclusiva la responsabilidad por todas las decisiones económicas, compras, endeudamientos, inversiones o ahorros que adopte basándose en la información visible en la app.</li>
+      <ul class="mobile-nav-list">
+        <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+        <li><a href="index.html#producto" data-es="Características" data-en="Features">Características</a></li>
+        <li><a href="privacy-policy.html" data-es="Política de Privacidad" data-en="Privacy Policy">Política de Privacidad</a></li>
+        <li><a href="terms-of-service.html" class="active" data-es="Términos y Condiciones" data-en="Terms of Service">Términos y Condiciones</a></li>
+        <li><a href="index.html#contacto" data-es="Contacto" data-en="Contact">Contacto</a></li>
       </ul>
-    </section>
+      <a href="https://play.google.com/store/apps/details?id=com.kerbeapps.finny" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%;" data-es="Descargar en Google Play" data-en="Download on Google Play">
+        Descargar en Google Play
+      </a>
+    </div>
+  </header>
 
-    <!-- 3. RESPONSABILIDAD DEL USUARIO -->
-    <section>
-      <h2>3. Responsabilidad del Usuario</h2>
-      <p>Como usuario de Finny, te comprometes a:</p>
-      <ul>
-        <li>Ingresar datos veraces y mantener actualizados los registros de tus transacciones si deseas reportes precisos.</li>
-        <li>Resguardar el acceso físico a tu teléfono inteligente y mantener configurados los mecanismos de seguridad de la app (PIN de 4 dígitos o bloqueo biométrico).</li>
-        <li>Custodiar las contraseñas personales que asignes a tus respaldos cifrados (en caso de utilizar cifrado con contraseña manual).</li>
-      </ul>
-    </section>
+  <main>
+    <div class="doc-hero">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="index.html" data-es="Inicio" data-en="Home">Inicio</a>
+          <span>/</span>
+          <a href="index.html#legal" data-es="Marco Legal" data-en="Legal Center">Marco Legal</a>
+          <span>/</span>
+          <span data-es="Términos y Condiciones" data-en="Terms of Service">Términos y Condiciones</span>
+        </div>
 
-    <!-- 4. FUNCIONAMIENTO Y DISPONIBILIDAD -->
-    <section>
-      <h2>4. Funcionamiento, Disponibilidad y Mantenimiento</h2>
-      <p>Finny se proporciona bajo la modalidad <strong>«tal cual»</strong> (<em>as is</em>) y <strong>«según disponibilidad»</strong> (<em>as available</em>). KerbeApps realiza esfuerzos constantes para garantizar la estabilidad, compatibilidad y correcto desempeño del software. No obstante:</p>
-      <ul>
-        <li>No garantizamos que el funcionamiento de la aplicación sea ininterrumpido, libre de fallos o 100% compatible con la totalidad de fabricantes y versiones de Android.</li>
-        <li>Podemos realizar actualizaciones de mantenimiento, mejoras técnicas o parches de seguridad que requieran reiniciar o actualizar la versión de la app instalada en tu dispositivo.</li>
-      </ul>
-    </section>
+        <div class="doc-hero-top">
+          <div>
+            <span class="kicker">
+              <span class="kicker-dot"></span>
+              <span data-es="Condiciones de Uso" data-en="Conditions of Use">Condiciones de Uso</span>
+            </span>
+            <h1 data-es="Términos y Condiciones de Uso de Finny" data-en="Finny Terms of Service">Términos y Condiciones de Uso de Finny</h1>
+            <p class="doc-meta" data-es="Última actualización: 11 de diciembre de 2026 • Desarrollador: KerbeApps • Jurisdicción: República del Ecuador" data-en="Last updated: December 11, 2026 • Developer: KerbeApps • Jurisdiction: Republic of Ecuador">Última actualización: 11 de diciembre de 2026 • Desarrollador: KerbeApps • Jurisdicción: República del Ecuador</p>
+          </div>
 
-    <!-- 5. MODELO DE USO Y MONETIZACIÓN -->
-    <section>
-      <h2>5. Modalidades de Uso: Gratuita y Finny Pro</h2>
-      <p>Finny ofrece dos modalidades de acceso para sus usuarios:</p>
-      <ul>
-        <li><strong>Modalidad Gratuita:</strong> Permite el uso completo de las herramientas principales de gestión financiera a cambio de la exhibición de anuncios publicitarios gestionados por Google AdMob.</li>
-        <li><strong>Modalidad Finny Pro:</strong> Elimina totalmente la publicidad de la aplicación y otorga acceso prioritario a nuevas características. Finny Pro puede adquirirse bajo dos modalidades de compra a través de Google Play:
-          <ol>
-            <li><strong>Suscripción Anual.</strong></li>
-            <li><strong>Compra Vitalicia (Finny Pro Lifetime).</strong></li>
-          </ol>
-        </li>
-      </ul>
-      <p><em>Nota técnica:</em> Las compras y suscripciones se gestionan íntegramente mediante la plataforma de pagos de Google Play Billing de Google LLC.</p>
-    </section>
+          <div class="doc-switcher" role="navigation" aria-label="Document switcher">
+            <a href="privacy-policy.html" data-es="Privacidad" data-en="Privacy">Privacidad</a>
+            <a href="terms-of-service.html" class="active" data-es="Términos" data-en="Terms">Términos</a>
+          </div>
+        </div>
+      </div>
+    </div>
 
-    <!-- 6. CONDICIONES DE SUSCRIPCIÓN ANUAL -->
-    <section>
-      <h2>6. Condiciones de la Suscripción Anual</h2>
-      <p>Si optas por adquirir la Suscripción Anual de Finny Pro, aplican las siguientes reglas:</p>
-      <ul>
-        <li><strong>Periodo de Facturación:</strong> El importe se cobrará anualmente a través del método de pago asociado a tu cuenta de Google Play en el momento de confirmar la suscripción.</li>
-        <li><strong>Renovación Automática:</strong> La suscripción se renovará de forma automática al término de cada ciclo anual por el mismo importe vigente, a menos que canceles la suscripción al menos 24 horas antes de la finalización del periodo en curso.</li>
-        <li><strong>Gestión y Cancelación:</strong> Puedes cancelar o modificar tu suscripción en cualquier momento accediendo a <em>Google Play Store ➔ Pagos y suscripciones ➔ Suscripciones ➔ Finny</em>. La cancelación surtirá efecto al finalizar el ciclo anual prepagado, conservando los beneficios Pro hasta dicha fecha.</li>
-        <li><strong>Reembolsos:</strong> Las solicitudes de reembolso se tramitan y resuelven exclusivamente conforme a las <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">Políticas de Reembolso de Google Play Store</a>. KerbeApps no tiene facultades para debitar ni reembolsar cobros procesados por Google.</li>
-      </ul>
-    </section>
+    <!-- SPANISH VERSION -->
+    <div class="container doc-layout" data-lang-block="es">
+      <aside class="doc-toc" aria-label="Índice de contenido">
+        <div class="doc-toc-title">Contenido</div>
+        <ol>
+          <li><a href="#es-t1">1. Aceptación y capacidad</a></li>
+          <li><a href="#es-t2">2. Naturaleza y deslinde</a></li>
+          <li><a href="#es-t3">3. Responsabilidad del usuario</a></li>
+          <li><a href="#es-t4">4. Disponibilidad y soporte</a></li>
+          <li><a href="#es-t5">5. Versión gratuita y Finny Pro</a></li>
+          <li><a href="#es-t6">6. Suscripción anual</a></li>
+          <li><a href="#es-t7">7. Pase vitalicio (Lifetime)</a></li>
+          <li><a href="#es-t8">8. Respaldos y pérdida de datos</a></li>
+          <li><a href="#es-t9">9. Propiedad intelectual</a></li>
+          <li><a href="#es-t10">10. Conductas prohibidas</a></li>
+          <li><a href="#es-t11">11. Modificaciones</a></li>
+          <li><a href="#es-t12">12. Legislación aplicable</a></li>
+          <li><a href="#es-t13">13. Contacto</a></li>
+        </ol>
+      </aside>
 
-    <!-- 7. CONDICIONES DE LA COMPRA LIFETIME -->
-    <section>
-      <h2>7. Condiciones del Pase Vitalicio (Finny Pro Lifetime)</h2>
-      <p>Si seleccionas la modalidad de Compra Única (Finny Pro Lifetime):</p>
-      <ul>
-        <li><strong>Alcance del término «Vitalicio»:</strong> Confiere el derecho a utilizar la versión de Finny Pro sin publicidad durante la vida útil comercial de la aplicación en la plataforma Android.</li>
-        <li><strong>Vinculación a la cuenta de Google Play:</strong> La licencia queda vinculada permanentemente a la cuenta de Google (correo) con la que se efectuó la compra. Si cambias de dispositivo Android, podrás restaurar tu compra Pro sin costo adicional iniciando sesión con esa misma cuenta en Google Play.</li>
-        <li><strong>No transferibilidad:</strong> La compra no es transferible entre cuentas de Google distintas ni hacia otros sistemas operativos móviles.</li>
-        <li><strong>Límites del pase:</strong> No constituye una garantía de prestación de servicios futuros ilimitados que requieran costes operativos recurrentes por parte de terceros (ej. servidores dedicados de inteligencia artificial en la nube).</li>
-      </ul>
-    </section>
+      <div class="doc-body">
+        <div class="doc-summary">
+          <div class="doc-summary-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <p>
+            <strong>Aceptación Fundamental:</strong> Al descargar, instalar o utilizar <strong>Finny</strong>, desarrollada por KerbeApps, aceptas quedar vinculado por estos Términos y Condiciones. Finny es exclusivamente una herramienta informática de registro y control de finanzas personales. <strong>Finny no es un banco, intermediario financiero ni asesor de inversiones.</strong>
+          </p>
+        </div>
 
-    <!-- 8. RESPALDOS Y PÉRDIDA DE INFORMACIÓN -->
-    <section>
-      <h2>8. Copias de Seguridad y Riesgo de Pérdida de Datos</h2>
-      <p>Debido a que Finny funciona bajo el principio local ("offline-first"), tus registros residen en la memoria de tu dispositivo:</p>
-      <ul>
-        <li><strong>Responsabilidad del Respaldo:</strong> Es responsabilidad exclusiva del usuario generar copias de seguridad periódicas mediante las funciones de exportación segura (.json) o sincronización con Google Drive disponibles en la app.</li>
-        <li><strong>Exención de Responsabilidad:</strong> KerbeApps no asume responsabilidad alguna por la pérdida o corrupción de datos derivada de:
+        <section id="es-t1" class="doc-section">
+          <h2>1. Aceptación de los Términos y Capacidad Legal</h2>
+          <p>Estos Términos y Condiciones regulan el acceso y uso de la aplicación móvil <strong>Finny</strong> («la Aplicación») en dispositivos Android compatibles. Al utilizar la aplicación, declaras contar con la mayoría de edad y capacidad legal requerida en tu país de residencia, o actuar bajo el consentimiento y supervisión de tus padres o representantes legales.</p>
+          <p>Si no estás de acuerdo con estos términos, te solicitamos desinstalar y no utilizar la aplicación.</p>
+        </section>
+
+        <section id="es-t2" class="doc-section">
+          <h2>2. Naturaleza del Servicio y Deslinde de Responsabilidad Financiera</h2>
+          <p>Finny ofrece utilidades digitales para el registro manual de movimientos, organización de cuentas, presupuestos, deudas, suscripciones, metas de ahorro y conversión referencial de monedas.</p>
+          <p><strong>Deslinde expreso de responsabilidad:</strong></p>
           <ul>
-            <li>Desinstalación de la app sin respaldo previo.</li>
-            <li>Restablecimiento de fábrica o formateo del dispositivo.</li>
-            <li>Extravío, robo o daño físico del teléfono móvil.</li>
-            <li>Olvido de la contraseña personal utilizada en respaldos cifrados con clave manual.</li>
+            <li><strong>No somos una entidad bancaria ni financiera:</strong> Finny no capta depósitos, no custodia fondos reales, no otorga créditos ni realiza transferencias bancarias.</li>
+            <li><strong>No constituye asesoría profesional:</strong> Los cálculos, alertas, gráficos y proyecciones tienen carácter meramente informativo y de cálculo numérico personal. No constituyen asesoría contable, fiscal, bursátil ni financiera.</li>
+            <li><strong>Tasas de cambio referenciales:</strong> Cuando el usuario utiliza la conversión en bolívares (VES) con tasas oficiales del BCV o ingresa una tasa manual propia, dichos valores son estrictamente informativos y de apoyo para su contabilidad personal. KerbeApps no garantiza la disponibilidad continua de fuentes externas ni asume responsabilidad por diferencias cambiarias.</li>
+            <li><strong>Decisiones del usuario:</strong> Eres el único responsable de las decisiones económicas, gastos, inversiones o pagos que realices basándote en tus registros.</li>
           </ul>
-        </li>
+        </section>
+
+        <section id="es-t3" class="doc-section">
+          <h2>3. Responsabilidad del Usuario</h2>
+          <p>Como usuario de Finny, te comprometes a:</p>
+          <ul>
+            <li>Registrar y mantener actualizados tus datos financieros si deseas reportes exactos.</li>
+            <li>Resguardar el acceso físico a tu dispositivo y utilizar las opciones de seguridad disponibles (PIN de 4 dígitos o biometría).</li>
+            <li>Conservar bajo tu propia custodia las contraseñas que definas para respaldos cifrados manualmente.</li>
+          </ul>
+        </section>
+
+        <section id="es-t4" class="doc-section">
+          <h2>4. Funcionamiento, Disponibilidad y Mantenimiento</h2>
+          <p>Finny se proporciona bajo la modalidad <strong>«tal cual»</strong> (<em>as is</em>) y <strong>«según disponibilidad»</strong> (<em>as available</em>). KerbeApps trabaja continuamente para mantener la estabilidad y seguridad del software; sin embargo:</p>
+          <ul>
+            <li>No garantizamos un funcionamiento ininterrumpido, libre de errores o compatible con la totalidad de modelos y versiones modificadas de Android.</li>
+            <li>Podemos publicar actualizaciones técnicas, mejoras o correcciones que requieran actualizar la aplicación desde Google Play Store.</li>
+          </ul>
+        </section>
+
+        <section id="es-t5" class="doc-section">
+          <h2>5. Modalidades de Uso: Gratuita y Finny Pro</h2>
+          <p>Finny cuenta con dos modalidades de uso:</p>
+          <ul>
+            <li><strong>Modalidad Gratuita:</strong> Acceso completo a las herramientas principales de administración financiera con anuncios gestionados por Google AdMob.</li>
+            <li><strong>Modalidad Finny Pro:</strong> Elimina por completo la publicidad dentro de la aplicación. Puede adquirirse mediante Google Play bajo dos opciones:
+              <ol>
+                <li><strong>Suscripción Anual.</strong></li>
+                <li><strong>Pase Vitalicio (Finny Pro Lifetime).</strong></li>
+              </ol>
+            </li>
+          </ul>
+          <p>Todas las compras y renovaciones se procesan exclusivamente mediante Google Play Billing de Google LLC.</p>
+        </section>
+
+        <section id="es-t6" class="doc-section">
+          <h2>6. Condiciones de la Suscripción Anual</h2>
+          <p>Al contratar la Suscripción Anual de Finny Pro aplican las siguientes condiciones:</p>
+          <ul>
+            <li><strong>Facturación:</strong> El cargo se realiza anualmente a través del método de pago vinculado a tu cuenta de Google Play.</li>
+            <li><strong>Renovación automática:</strong> Se renueva automáticamente al finalizar cada periodo anual, salvo cancelación efectuada al menos 24 horas antes del vencimiento del ciclo vigente.</li>
+            <li><strong>Gestión y cancelación:</strong> Puedes administrar o cancelar tu suscripción en cualquier momento desde <em>Google Play Store &gt; Pagos y suscripciones &gt; Suscripciones &gt; Finny</em>. Los beneficios permanecen activos hasta el final del periodo pagado.</li>
+            <li><strong>Reembolsos:</strong> Se tramitan y resuelven exclusivamente conforme a las <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">Políticas de Reembolso de Google Play Store</a>.</li>
+          </ul>
+        </section>
+
+        <section id="es-t7" class="doc-section">
+          <h2>7. Condiciones del Pase Vitalicio (Finny Pro Lifetime)</h2>
+          <p>Al adquirir la compra única Finny Pro Lifetime:</p>
+          <ul>
+            <li><strong>Alcance del término «Vitalicio»:</strong> Otorga el derecho a utilizar Finny sin publicidad durante la vida útil comercial de la aplicación en la plataforma Android.</li>
+            <li><strong>Vinculación a tu cuenta de Google:</strong> La licencia queda asociada a la cuenta de Google Play con la que se realizó la compra y puede restaurarse sin costo adicional al cambiar de teléfono Android con esa misma cuenta.</li>
+            <li><strong>No transferibilidad:</strong> No es transferible entre cuentas de Google distintas ni hacia otros sistemas operativos.</li>
+            <li><strong>Límites:</strong> No garantiza la prestación indefinida de servicios externos de terceros que generen costos recurrentes en la nube ajenos al alcance actual de la aplicación.</li>
+          </ul>
+        </section>
+
+        <section id="es-t8" class="doc-section">
+          <h2>8. Copias de Seguridad y Riesgo de Pérdida de Datos</h2>
+          <p>Dado que Finny opera bajo una arquitectura local (offline-first), tus datos residen en tu teléfono:</p>
+          <ul>
+            <li><strong>Responsabilidad de respaldo:</strong> Corresponde exclusivamente al usuario crear respaldos periódicos locales (<code>.json</code>) o activar la sincronización manual o programada con su Google Drive personal.</li>
+            <li><strong>Exención de responsabilidad:</strong> KerbeApps no asume responsabilidad por pérdida o corrupción de datos originada por desinstalación sin respaldo previo, restablecimiento de fábrica, daño, robo o extravío del dispositivo, ni por el olvido de contraseñas personales de respaldos cifrados manualmente.</li>
+          </ul>
+        </section>
+
+        <section id="es-t9" class="doc-section">
+          <h2>9. Propiedad Intelectual y Licencia de Uso</h2>
+          <p>KerbeApps te otorga una licencia limitada, no exclusiva, intransferible y revocable para instalar y usar Finny en dispositivos Android de tu propiedad o control, exclusivamente para uso personal y no comercial.</p>
+          <p>Todos los derechos sobre las marcas («Finny», «KerbeApps»), interfaces, logotipos, iconos, textos y código fuente pertenecen exclusivamente a KerbeApps o a sus respectivos licenciantes.</p>
+        </section>
+
+        <section id="es-t10" class="doc-section">
+          <h2>10. Uso Permitido y Conductas Prohibidas</h2>
+          <p>Al utilizar Finny te comprometes a no realizar ninguna de las siguientes acciones:</p>
+          <ul>
+            <li>Descompilar, desensamblar o aplicar ingeniería inversa a la aplicación, salvo en lo expresamente permitido por la ley aplicable.</li>
+            <li>Alterar, eludir o manipular los mecanismos de validación de licencias de Google Play o la entrega de anuncios.</li>
+            <li>Utilizar la aplicación con fines ilícitos, fraudulentos o que vulneren derechos de terceros.</li>
+            <li>Redistribuir, revender o sublicenciar la aplicación sin autorización previa y por escrito de KerbeApps.</li>
+          </ul>
+        </section>
+
+        <section id="es-t11" class="doc-section">
+          <h2>11. Modificaciones a los Términos y Terminación</h2>
+          <p>KerbeApps puede modificar estos Términos y Condiciones cuando resulte necesario por evolución del producto o requisitos legales. Las actualizaciones entran en vigor desde su publicación. El uso continuado de Finny tras la actualización implica la aceptación de los nuevos términos.</p>
+          <p>KerbeApps puede suspender o discontinuar el desarrollo o soporte de la aplicación respetando en todo momento los derechos vigentes de los consumidores.</p>
+        </section>
+
+        <section id="es-t12" class="doc-section">
+          <h2>12. Legislación Aplicable y Resolución de Controversias</h2>
+          <p>Estos Términos y Condiciones se rigen por las leyes vigentes de la <strong>República del Ecuador</strong>, en especial la <strong>Ley Orgánica de Defensa del Consumidor</strong> y normativa aplicable de comercio electrónico.</p>
+          <p>Ante cualquier reclamo o desacuerdo, las partes procurarán primero una solución directa y amigable escribiendo a <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a>. De no lograrse acuerdo, se someterán a mediación o a los tribunales competentes en Ecuador, sin perjuicio de los derechos irrenunciables que correspondan al consumidor en su lugar de domicilio.</p>
+        </section>
+
+        <section id="es-t13" class="doc-section">
+          <h2>13. Canales Oficiales de Contacto</h2>
+          <p>Para preguntas o asistencia relacionada con estos Términos y Condiciones:</p>
+          <ul>
+            <li><strong>Correo electrónico:</strong> <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a></li>
+            <li><strong>Desarrollador:</strong> KerbeApps</li>
+            <li><strong>País:</strong> República del Ecuador</li>
+          </ul>
+        </section>
+
+        <div class="doc-bottom-nav">
+          <a href="privacy-policy.html" class="btn btn-secondary">Leer Política de Privacidad</a>
+          <a href="index.html" class="btn btn-primary">Volver al Inicio</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ENGLISH VERSION -->
+    <div class="container doc-layout" data-lang-block="en">
+      <aside class="doc-toc" aria-label="Table of contents">
+        <div class="doc-toc-title">Contents</div>
+        <ol>
+          <li><a href="#en-t1">1. Acceptance & eligibility</a></li>
+          <li><a href="#en-t2">2. Service nature & disclaimer</a></li>
+          <li><a href="#en-t3">3. User responsibilities</a></li>
+          <li><a href="#en-t4">4. Availability & maintenance</a></li>
+          <li><a href="#en-t5">5. Free tier & Finny Pro</a></li>
+          <li><a href="#en-t6">6. Annual subscription</a></li>
+          <li><a href="#en-t7">7. Lifetime pass</a></li>
+          <li><a href="#en-t8">8. Backups & data loss</a></li>
+          <li><a href="#en-t9">9. Intellectual property</a></li>
+          <li><a href="#en-t10">10. Prohibited conduct</a></li>
+          <li><a href="#en-t11">11. Changes & termination</a></li>
+          <li><a href="#en-t12">12. Governing law</a></li>
+          <li><a href="#en-t13">13. Official contact</a></li>
+        </ol>
+      </aside>
+
+      <div class="doc-body">
+        <div class="doc-summary">
+          <div class="doc-summary-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <p>
+            <strong>Core Agreement:</strong> By downloading, installing, or using <strong>Finny</strong>, developed by KerbeApps, you agree to be bound by these Terms of Service. Finny is strictly a personal finance tracking and budgeting software tool. <strong>Finny is not a bank, financial intermediary, or investment advisor.</strong>
+          </p>
+        </div>
+
+        <section id="en-t1" class="doc-section">
+          <h2>1. Acceptance of Terms & Legal Capacity</h2>
+          <p>These Terms of Service govern access to and use of the mobile application <strong>Finny</strong> ("the Application") on compatible Android devices. By using the app, you confirm that you have reached the age of legal majority in your jurisdiction or act under the consent and supervision of a parent or legal guardian.</p>
+          <p>If you do not agree with these terms, please uninstall and discontinue use of the application.</p>
+        </section>
+
+        <section id="en-t2" class="doc-section">
+          <h2>2. Nature of the Service & Financial Disclaimer</h2>
+          <p>Finny provides digital tools for manual transaction logging, account organization, budgeting, debt tracking, recurring subscriptions, savings goals, and referential currency conversion.</p>
+          <p><strong>Express financial disclaimer:</strong></p>
+          <ul>
+            <li><strong>Not a bank or financial institution:</strong> Finny does not accept deposits, hold real funds, issue loans, or execute real bank transfers.</li>
+            <li><strong>No professional advice:</strong> Calculations, charts, alerts, and projections are purely informational numeric tools and do not constitute accounting, tax, legal, or financial advice.</li>
+            <li><strong>Referential exchange rates:</strong> When using Venezuelan Bolívar (VES) conversion with official BCV rates or user-entered manual rates, such figures serve strictly as personal accounting references. KerbeApps does not guarantee uninterrupted availability of external rate feeds and assumes no liability for exchange-rate discrepancies.</li>
+            <li><strong>User decisions:</strong> You are solely responsible for all financial, spending, credit, or investment decisions made based on your records.</li>
+          </ul>
+        </section>
+
+        <section id="en-t3" class="doc-section">
+          <h2>3. User Responsibilities</h2>
+          <p>As a Finny user, you agree to:</p>
+          <ul>
+            <li>Enter accurate data and maintain your records if you want precise summaries and charts.</li>
+            <li>Protect physical access to your device and use the available security controls (4-digit PIN or biometric lock).</li>
+            <li>Safeguard any custom passwords you assign to manually encrypted backup files.</li>
+          </ul>
+        </section>
+
+        <section id="en-t4" class="doc-section">
+          <h2>4. Operation, Availability & Maintenance</h2>
+          <p>Finny is provided on an <strong>"as is"</strong> and <strong>"as available"</strong> basis. While KerbeApps continuously strives to maintain software reliability and security:</p>
+          <ul>
+            <li>We do not guarantee uninterrupted, error-free operation or compatibility across every Android device model or modified OS build.</li>
+            <li>We may release maintenance updates, improvements, or security patches requiring an app update through Google Play Store.</li>
+          </ul>
+        </section>
+
+        <section id="en-t5" class="doc-section">
+          <h2>5. Usage Modes: Free & Finny Pro</h2>
+          <p>Finny is offered in two tiers:</p>
+          <ul>
+            <li><strong>Free Tier:</strong> Full access to core personal finance features supported by Google AdMob advertising.</li>
+            <li><strong>Finny Pro:</strong> Permanently removes ads inside the application. Available through Google Play under two options:
+              <ol>
+                <li><strong>Annual Subscription.</strong></li>
+                <li><strong>Lifetime Pass (Finny Pro Lifetime).</strong></li>
+              </ol>
+            </li>
+          </ul>
+          <p>All purchases and renewals are processed exclusively through Google Play Billing by Google LLC.</p>
+        </section>
+
+        <section id="en-t6" class="doc-section">
+          <h2>6. Annual Subscription Terms</h2>
+          <p>If you subscribe to the Finny Pro Annual plan, the following terms apply:</p>
+          <ul>
+            <li><strong>Billing:</strong> Billed annually to the payment method linked to your Google Play account upon confirmation.</li>
+            <li><strong>Auto-renewal:</strong> Automatically renews at the end of each annual billing period unless canceled at least 24 hours before renewal.</li>
+            <li><strong>Management & cancellation:</strong> Manage or cancel anytime via <em>Google Play Store &gt; Payments &amp; subscriptions &gt; Subscriptions &gt; Finny</em>. Pro benefits remain active until the end of the paid period.</li>
+            <li><strong>Refunds:</strong> Handled exclusively under the <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">Google Play Refund Policies</a>.</li>
+          </ul>
+        </section>
+
+        <section id="en-t7" class="doc-section">
+          <h2>7. Lifetime Pass Terms (Finny Pro Lifetime)</h2>
+          <p>If you purchase the one-time Finny Pro Lifetime pass:</p>
+          <ul>
+            <li><strong>Scope of "Lifetime":</strong> Grants the right to use Finny ad-free for the commercial lifetime of the application on the Android platform.</li>
+            <li><strong>Account binding:</strong> Permanently linked to the Google Play account used for purchase and restorable at no additional cost on Android devices using the same account.</li>
+            <li><strong>Non-transferability:</strong> Cannot be transferred between different Google accounts or across other mobile operating systems.</li>
+            <li><strong>Limitations:</strong> Does not guarantee indefinite access to third-party cloud services carrying recurring operational costs outside the app's current scope.</li>
+          </ul>
+        </section>
+
+        <section id="en-t8" class="doc-section">
+          <h2>8. Backups & Risk of Data Loss</h2>
+          <p>Because Finny operates on a local-first (offline-first) architecture, your records live on your phone:</p>
+          <ul>
+            <li><strong>Backup responsibility:</strong> You are solely responsible for creating periodic local backups (<code>.json</code>) or enabling manual or scheduled backups to your personal Google Drive.</li>
+            <li><strong>Limitation of liability:</strong> KerbeApps is not liable for data loss or corruption resulting from uninstalling the app without prior backup, factory reset, device loss, theft, or physical damage, or forgetting a custom password used for manual encryption.</li>
+          </ul>
+        </section>
+
+        <section id="en-t9" class="doc-section">
+          <h2>9. Intellectual Property & License</h2>
+          <p>KerbeApps grants you a limited, non-exclusive, non-transferable, revocable license to install and use Finny on Android devices you own or control strictly for personal, non-commercial use.</p>
+          <p>All rights in trademarks ("Finny", "KerbeApps"), UI designs, logos, icons, text, and source code belong exclusively to KerbeApps or its respective licensors.</p>
+        </section>
+
+        <section id="en-t10" class="doc-section">
+          <h2>10. Permitted Use & Prohibited Conduct</h2>
+          <p>When using Finny, you agree not to:</p>
+          <ul>
+            <li>Decompile, disassemble, or reverse-engineer the app except where expressly permitted by applicable law.</li>
+            <li>Bypass, tamper with, or circumvent Google Play license validation or advertising systems.</li>
+            <li>Use the app for unlawful, fraudulent, or rights-infringing purposes.</li>
+            <li>Redistribute, resell, or sublicense the application without prior written consent from KerbeApps.</li>
+          </ul>
+        </section>
+
+        <section id="en-t11" class="doc-section">
+          <h2>11. Changes to Terms & Termination</h2>
+          <p>KerbeApps may revise these Terms of Service as needed to reflect product updates or legal requirements. Changes take effect upon publication. Continued use of Finny after publication constitutes acceptance of the revised terms.</p>
+          <p>KerbeApps may suspend or discontinue development or support of the application while respecting applicable consumer protection laws.</p>
+        </section>
+
+        <section id="en-t12" class="doc-section">
+          <h2>12. Governing Law & Dispute Resolution</h2>
+          <p>These Terms of Service are governed by the laws of the <strong>Republic of Ecuador</strong>, including the <strong>Organic Law on Consumer Defense</strong> and applicable e-commerce regulations.</p>
+          <p>In the event of any claim or dispute, the parties agree to seek an amicable resolution first by writing to <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a>. Failing resolution, disputes shall be submitted to mediation or competent courts in Ecuador, without prejudice to mandatory consumer protections in your place of residence.</p>
+        </section>
+
+        <section id="en-t13" class="doc-section">
+          <h2>13. Official Contact Channels</h2>
+          <p>For questions or assistance regarding these Terms of Service:</p>
+          <ul>
+            <li><strong>Email:</strong> <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a></li>
+            <li><strong>Developer:</strong> KerbeApps</li>
+            <li><strong>Country:</strong> Republic of Ecuador</li>
+          </ul>
+        </section>
+
+        <div class="doc-bottom-nav">
+          <a href="privacy-policy.html" class="btn btn-secondary">Read Privacy Policy</a>
+          <a href="index.html" class="btn btn-primary">Back to Home</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-copy">
+        <span data-html-es="<strong>KerbeApps</strong> © 2026 • Todos los derechos reservados." data-html-en="<strong>KerbeApps</strong> © 2026 • All rights reserved."><strong>KerbeApps</strong> © 2026 • Todos los derechos reservados.</span>
+        <small data-es="Finny: Finanzas Personales • Términos y Condiciones oficiales." data-en="Finny: Personal Finance • Official Terms of Service.">Finny: Finanzas Personales • Términos y Condiciones oficiales.</small>
+      </div>
+      <ul class="footer-links">
+        <li><a href="index.html" data-es="Inicio" data-en="Home">Inicio</a></li>
+        <li><a href="privacy-policy.html" data-es="Política de Privacidad" data-en="Privacy Policy">Política de Privacidad</a></li>
+        <li><a href="terms-of-service.html" data-es="Términos y Condiciones" data-en="Terms of Service">Términos y Condiciones</a></li>
+        <li><a href="mailto:soporte.kerbeapps@gmail.com" data-es="Contacto" data-en="Contact">Contacto</a></li>
       </ul>
-    </section>
+    </div>
+  </footer>
 
-    <!-- 9. PROPIEDAD INTELECTUAL -->
-    <section>
-      <h2>9. Propiedad Intelectual y Licencia de Uso</h2>
-      <p>KerbeApps te concede una licencia limitada, no exclusiva, intransferible y revocable para descargar, instalar y utilizar Finny en dispositivos Android de tu propiedad o bajo tu control, estrictamente para fines personales y no comerciales.</p>
-      <p>Todos los derechos de propiedad intelectual, marcas registradas, nombres comerciales («Finny», «KerbeApps»), diseños de interfaz, logotipos, iconos, textos y código fuente son titularidad exclusiva de KerbeApps o de sus respectivos licenciantes, protegidos por tratados internacionales y la legislación aplicable.</p>
-    </section>
-
-    <!-- 10. CONDUCTAS PROHIBIDAS -->
-    <section>
-      <h2>10. Uso Permitido y Conductas Prohibidas</h2>
-      <p>Al utilizar Finny te comprometes a no realizar ninguna de las siguientes acciones:</p>
-      <ul>
-        <li>Descompilar, realizar ingeniería inversa, desensamblar o intentar extraer el código fuente de la app, salvo en la medida en que la ley aplicable lo permita expresamente.</li>
-        <li>Modificar, piratear, eludir o alterar los mecanismos de verificación de licencias de Google Play o los sistemas de entrega de publicidad.</li>
-        <li>Utilizar la app para actividades ilícitas, fraudulentas o que vulneren derechos de terceros.</li>
-        <li>Redistribuir, sublicenciar, revender o arrendar la aplicación o sus funciones premium a terceros sin autorización expresa por escrito de KerbeApps.</li>
-      </ul>
-    </section>
-
-    <!-- 11. MODIFICACIONES Y TERMINACIÓN -->
-    <section>
-      <h2>11. Modificaciones a los Términos y Terminación</h2>
-      <p>KerbeApps se reserva el derecho de actualizar o modificar estos Términos y Condiciones en cualquier momento. Los cambios entrarán en vigor a partir de su publicación en la app o en la ficha de Google Play Store. Tu uso continuado de Finny con posterioridad a la entrada en vigor de los nuevos términos constituye tu aceptación de los mismos.</p>
-      <p>KerbeApps puede suspender o discontinuar el desarrollo o soporte de la app en caso de cambios regulatorios, inviabilidad técnica o decisiones comerciales, garantizando siempre el respeto a los derechos reconocidos por las leyes de protección al consumidor aplicables.</p>
-    </section>
-
-    <!-- 12. LEGISLACIÓN ECUADOR -->
-    <section>
-      <h2>12. Legislación Aplicable y Resolución de Controversias</h2>
-      <p>Los presentes Términos y Condiciones se regirán e interpretarán de conformidad con las leyes vigentes de la <strong>República del Ecuador</strong>, con especial observancia a la <strong>Ley Orgánica de Defensa del Consumidor</strong> y normativas de comercio electrónico pertinentes.</p>
-      <p>Ante cualquier desacuerdo, disputa o reclamación derivada del uso de Finny, las partes acuerdan procurar una solución amigable mediante comunicación directa a <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a>. En caso de no alcanzarse un acuerdo, las partes se someterán a los mecanismos de mediación o a los tribunales competentes en la República del Ecuador, sin perjuicio de los derechos imperativos e irrenunciables que asistan a los consumidores en su jurisdicción de domicilio.</p>
-    </section>
-
-    <!-- 13. CONTACTO -->
-    <section>
-      <h2>13. Canales Oficiales de Contacto</h2>
-      <p>Si tienes preguntas, dudas o requieres asistencia sobre estos Términos y Condiciones:</p>
-      <ul>
-        <li><strong>Correo electrónico:</strong> <a href="mailto:soporte.kerbeapps@gmail.com">soporte.kerbeapps@gmail.com</a></li>
-        <li><strong>Desarrollador:</strong> KerbeApps</li>
-        <li><strong>País:</strong> Ecuador</li>
-      </ul>
-    </section>
-
-    <footer>
-      <p>Finny © 2026 KerbeApps • Todos los derechos reservados</p>
-    </footer>
-  </div>
+  <script src="site.js"></script>
 </body>
 </html>
